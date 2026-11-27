@@ -191,6 +191,12 @@ a {
     transform: translateY(-2px);
 }
 
+/* com 3 escolhidas, as outras ficam em pausa — suaves, sem alerta */
+.frase[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: default;
+}
+
 /* Continuar desativado enquanto nenhuma frase foi escolhida */
 .botao-principal:disabled {
     opacity: 0.45;
@@ -200,7 +206,8 @@ a {
 .frase,
 .botao-principal {
     transition: transform 0.2s ease, box-shadow 0.2s ease,
-                background-color 0.2s ease, border-color 0.2s ease;
+                background-color 0.2s ease, border-color 0.2s ease,
+                opacity 0.2s ease;
 }
 
 
