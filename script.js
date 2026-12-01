@@ -57,6 +57,47 @@ const CONTEXTOS = {
     ],
 };
 
+// Textos da Tela 3 para cada emoção (documento da Tela 3, primeira versão).
+// Explicação + acolhimento + os ganchos dos 3 cartões da semana.
+const TEXTOS_REVELACAO = {
+    "inseguranca": {
+        explicacao: "É a sensação de que você talvez não esteja à altura, mesmo quando as coisas estão andando.",
+        acolhimento: "Ela costuma aparecer justamente no que importa pra você. Muita gente que admiramos já se sentiu assim.",
+        ganchos: {
+            filosofia: "O que um filósofo escrevia para si quando duvidava de si mesmo",
+            espiritualidade: "Uma prática curta para lembrar do que já te sustenta",
+            ciencia: "Por que a mente compara nossos bastidores com o palco dos outros",
+        },
+    },
+    "ansiedade": {
+        explicacao: "É quando a mente corre para o que ainda não aconteceu, e o corpo vai junto.",
+        acolhimento: "Ela costuma ser sinal de que algo é importante pra você. Não é fraqueza, e você não é a única pessoa sentindo isso agora.",
+        ganchos: {
+            filosofia: "A pergunta que os estoicos faziam diante do que não controlavam",
+            espiritualidade: "Um minuto de respiração presente em várias tradições",
+            ciencia: "Por que o cérebro exagera o que pode dar errado",
+        },
+    },
+    "comparacao": {
+        explicacao: "É a sensação de estar ficando para trás ao olhar a vida dos outros pela tela.",
+        acolhimento: "O que aparece ali é um recorte escolhido, e é comum medir a vida inteira por ele. Sentir isso diz mais sobre como as redes funcionam do que sobre você.",
+        ganchos: {
+            filosofia: "O que os antigos já diziam sobre viver pelo olhar dos outros",
+            espiritualidade: "Uma prática de gratidão que não depende de plateia",
+            ciencia: "Como o feed escolhe o que você vê",
+        },
+    },
+    "excesso-de-tela": {
+        explicacao: "É o cansaço de uma mente quase sem pausa, com a atenção puxada o tempo todo.",
+        acolhimento: "Não é falta de força de vontade: esses aplicativos são feitos para prender. Perceber isso já é alguma coisa.",
+        ganchos: {
+            filosofia: "Uma ideia antiga sobre atenção como o bem mais valioso",
+            espiritualidade: "O descanso como prática, presente em muitas tradições",
+            ciencia: "Por que é tão difícil largar o celular",
+        },
+    },
+};
+
 const frases = Array.from(document.querySelectorAll(".frase"));
 const botaoContinuar = document.getElementById("botao-continuar");
 const botaoVoltar = document.getElementById("botao-voltar");
@@ -64,6 +105,7 @@ const etiquetaEmocao = document.getElementById("etiqueta-emocao");
 const listaContextos = document.getElementById("lista-contextos");
 const saidasFixas = Array.from(document.querySelectorAll(".saida-fixa"));
 const botaoContinuarContexto = document.getElementById("botao-continuar-contexto");
+const botaoVoltarRevelacao = document.getElementById("botao-voltar-revelacao");
 
 // Frases escolhidas, NA ORDEM em que foram tocadas.
 // A ordem importa: no empate, vale a frase marcada primeiro.
@@ -234,8 +276,35 @@ function avancarDaTela2() {
 
     salvar(CHAVE_CONTEXTO, respostas);
 
-    // A Tela 3 ainda não existe: por enquanto, mostramos no Console (F12).
-    console.log("Avançar para a Tela 3 com:", respostas);
+    montarRevelacao(emocaoAtual);
+    mostrarTela("tela-revelacao");
+}
+
+
+/* --- Tela 3: revelação ------------------------------------- */
+
+// O espelho: a frase da própria pessoa que mais pesa para a emoção.
+// Usamos a primeira que ela marcou dessa emoção.
+function fraseEspelho(emocao) {
+    return selecionadas.find((frase) => frase.dataset.emocao === emocao);
+}
+
+// Preenche a Tela 3 com os textos da emoção.
+function montarRevelacao(emocao) {
+    const textos = TEXTOS_REVELACAO[emocao];
+    const nome = document.getElementById("revelacao-nome");
+
+    nome.textContent = NOMES_EMOCOES[emocao];
+    nome.dataset.emocao = emocao; // o CSS usa isto para a cor do cartão
+
+    document.getElementById("revelacao-espelho").textContent =
+        "“" + textoDa(fraseEspelho(emocao)) + "”";
+    document.getElementById("revelacao-explicacao").textContent = textos.explicacao;
+    document.getElementById("revelacao-acolhimento").textContent = textos.acolhimento;
+
+    document.getElementById("gancho-filosofia").textContent = textos.ganchos.filosofia;
+    document.getElementById("gancho-espiritualidade").textContent = textos.ganchos.espiritualidade;
+    document.getElementById("gancho-ciencia").textContent = textos.ganchos.ciencia;
 }
 
 
@@ -271,6 +340,11 @@ saidasFixas.forEach((botao) => {
 });
 
 botaoContinuarContexto.addEventListener("click", avancarDaTela2);
+
+// Voltar da Tela 3: a Tela 2 continua como a pessoa deixou.
+botaoVoltarRevelacao.addEventListener("click", () => {
+    mostrarTela("tela-contexto");
+});
 
 
 /* --- início ------------------------------------------------ */

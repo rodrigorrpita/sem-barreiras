@@ -55,6 +55,51 @@
             <button type="button" class="botao-principal" id="botao-continuar-contexto" disabled>Continuar</button>
         </main>
 
+        <main class="tela" id="tela-revelacao" hidden>
+            <button type="button" class="voltar" id="botao-voltar-revelacao"><span aria-hidden="true">←</span> Voltar</button>
+
+            <!-- entrada + nome no mesmo título: o leitor de tela lê
+                 "O que você descreveu pode ser Insegurança" — hipótese, não rótulo -->
+            <h1 tabindex="-1">
+                <span class="entrada" id="revelacao-entrada">O que você descreveu pode ser</span>
+                <span class="nome-emocao" id="revelacao-nome"></span>
+            </h1>
+
+            <p class="espelho" id="revelacao-espelho"></p>
+            <p class="explicacao" id="revelacao-explicacao"></p>
+            <p class="acolhimento" id="revelacao-acolhimento"></p>
+
+            <div class="confirmacao" role="group" aria-labelledby="pergunta-confirmacao">
+                <p id="pergunta-confirmacao">Isso faz sentido pra você?</p>
+                <div class="botoes-confirmacao">
+                    <button type="button" class="confirmar" id="botao-faz-sentido">Faz sentido</button>
+                    <button type="button" class="confirmar" id="botao-nao-muito">Não muito</button>
+                </div>
+            </div>
+
+            <section class="convite-semana" aria-labelledby="titulo-semana">
+                <h2 id="titulo-semana">Separamos uma semana para olhar isso com calma</h2>
+
+                <!-- cartões fechados: só o caminho e o gancho, não abrem nesta tela -->
+                <ul class="cartoes-semana">
+                    <li class="cartao-semana">
+                        <p class="caminho">Filosofia</p>
+                        <p class="gancho" id="gancho-filosofia"></p>
+                    </li>
+                    <li class="cartao-semana">
+                        <p class="caminho">Espiritualidade</p>
+                        <p class="gancho" id="gancho-espiritualidade"></p>
+                    </li>
+                    <li class="cartao-semana">
+                        <p class="caminho">Ciência</p>
+                        <p class="gancho" id="gancho-ciencia"></p>
+                    </li>
+                </ul>
+
+                <button type="button" class="botao-principal" id="botao-comecar-semana">Começar minha semana</button>
+            </section>
+        </main>
+
         <footer class="rodape">
             <p class="privacidade">O que você marca aqui fica só no seu aparelho.</p>
             <p class="apoio">Quer conversar com alguém? <a href="tel:188">CVV 188</a></p>
