@@ -21,6 +21,10 @@
     --coral: #E8A87C;
     --coral-escuro: #C9784A;
     --coral-fundo: #FDF3EC;
+    --coral-claro: #F4D3BD; /* Continuar desativado da Tela 2 (sem transparência) */
+
+    /* saídas fixas da Tela 2 */
+    --cinza-borda: #C5CCC8;
 
     /* porta de cuidado */
     --salvia-borda: #9DB8A8;
@@ -203,6 +207,62 @@ a {
     border: none;
 }
 
+/* etiqueta da emoção — pequena, na cor da emoção */
+.etiqueta {
+    align-self: flex-start;
+    padding: 0.25rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    background: var(--branco);
+    border-radius: var(--raio-pilula);
+}
+
+.etiqueta[data-emocao="inseguranca"]     { background: var(--cor-inseguranca); }
+.etiqueta[data-emocao="ansiedade"]       { background: var(--cor-ansiedade); }
+.etiqueta[data-emocao="comparacao"]      { background: var(--cor-comparacao); }
+.etiqueta[data-emocao="excesso-de-tela"] { background: var(--cor-excesso-de-tela); }
+
+/* opções de contexto — 2 colunas, 3 linhas, só texto */
+.contextos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.contexto {
+    min-height: 4.5rem;
+    padding: 0.75rem;
+    text-align: center;
+    background: var(--branco);
+    border: 2px solid transparent;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+/* saídas fixas — pílulas de largura total, sem preenchimento */
+.saidas-fixas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.saida-fixa {
+    min-height: 3rem;
+    padding: 0.625rem 1.25rem;
+    color: var(--texto-suave);
+    background: transparent;
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: var(--raio-pilula);
+}
+
+/* Continuar da Tela 2 — fica preso na parte de baixo da tela */
+#tela-contexto .botao-principal {
+    position: sticky;
+    bottom: 1rem;
+    box-shadow: var(--sombra-elevada);
+}
+
 
 /* 5. ESTADOS ------------------------------------------------- */
 
@@ -226,7 +286,30 @@ a {
     cursor: not-allowed;
 }
 
+/* opção ou saída escolhida na Tela 2 — mesmo destaque da Tela 1 */
+.contexto[aria-pressed="true"],
+.saida-fixa[aria-pressed="true"] {
+    color: var(--texto);
+    background: var(--coral-fundo);
+    border-color: var(--coral-escuro);
+    box-shadow: var(--sombra-elevada);
+}
+
+.contexto[aria-pressed="true"] {
+    transform: translateY(-2px);
+}
+
+/* o Continuar da Tela 2 fica por cima do conteúdo ao rolar:
+   sem transparência, senão o texto de trás apareceria através dele */
+#tela-contexto .botao-principal:disabled {
+    opacity: 1;
+    color: var(--texto-suave);
+    background: var(--coral-claro);
+}
+
 .frase,
+.contexto,
+.saida-fixa,
 .botao-principal {
     transition: transform 0.2s ease, box-shadow 0.2s ease,
                 background-color 0.2s ease, border-color 0.2s ease,
@@ -251,7 +334,8 @@ a {
         animation: none !important;
     }
 
-    .frase[aria-pressed="true"] {
+    .frase[aria-pressed="true"],
+    .contexto[aria-pressed="true"] {
         transform: none;
     }
 }
