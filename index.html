@@ -14,7 +14,7 @@
         </header>
 
         <main class="tela" id="tela-frases">
-            <h1>Olá. O que tem acontecido com você?</h1>
+            <h1 tabindex="-1">Olá. O que tem acontecido com você?</h1>
             <p class="subtitulo">Toque no que parecer com você. Pode escolher até 3.</p>
 
             <div class="frases" role="group" aria-label="Frases para você escolher">
@@ -33,6 +33,16 @@
             <button type="button" class="porta-cuidado" id="botao-cuidado">Perdi alguém ou uma tristeza que não passa</button>
 
             <button type="button" class="saida" id="botao-prefiro-nao-dizer">Prefiro não dizer agora</button>
+        </main>
+
+        <main class="tela" id="tela-contexto" hidden>
+            <button type="button" class="voltar" id="botao-voltar"><span aria-hidden="true">←</span> Voltar</button>
+
+            <p class="etiqueta" id="etiqueta-emocao"></p>
+            <h1 tabindex="-1">O que está mais ligado a isso?</h1>
+            <p class="subtitulo">Escolha até 2. Sem pressa.</p>
+
+            <!-- opções de contexto, saídas e porta de cuidado: Passo 5b -->
         </main>
 
         <footer class="rodape">

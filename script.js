@@ -1,15 +1,29 @@
 /* =========================================================
-   SEM BARREIRAS — comportamento da Tela 1
-   1. escolher frases (até 3)
-   2. ativar o Continuar quando houver pelo menos 1
-   3. guardar as escolhas só neste aparelho (localStorage)
+   SEM BARREIRAS — comportamento
+   1. Tela 1: escolher frases (até 3) e guardar no aparelho
+   2. Emoção principal: a que mais aparece nas frases escolhidas
+   3. Navegação: mostrar uma tela e esconder as outras
    ========================================================= */
 
 const LIMITE = 3;
 const CHAVE = "sem-barreiras:frases";
 
+// nome de cada emoção como aparece para a pessoa
+const NOMES_EMOCOES = {
+    "inseguranca": "Insegurança",
+    "ansiedade": "Ansiedade",
+    "comparacao": "Comparação nas redes",
+    "excesso-de-tela": "Excesso de tela",
+};
+
 const frases = Array.from(document.querySelectorAll(".frase"));
 const botaoContinuar = document.getElementById("botao-continuar");
+const botaoVoltar = document.getElementById("botao-voltar");
+const etiquetaEmocao = document.getElementById("etiqueta-emocao");
+
+// Frases escolhidas, NA ORDEM em que foram tocadas.
+// A ordem importa: no empate, vale a frase marcada primeiro.
+let selecionadas = [];
 
 
 /* --- guardar e recuperar ----------------------------------- */
@@ -33,48 +47,104 @@ function recuperar() {
     }
 }
 
-
-/* --- estado da tela ---------------------------------------- */
-
-function escolhidas() {
-    return frases.filter((frase) => frase.getAttribute("aria-pressed") === "true");
+function textoDa(frase) {
+    return frase.textContent.trim();
 }
 
-// Atualiza tudo que depende de quantas frases estão escolhidas.
+
+/* --- 1. Tela 1: estado das frases -------------------------- */
+
+// Atualiza tudo que depende das frases escolhidas.
 function atualizar() {
-    const total = escolhidas().length;
-    const cheio = total >= LIMITE;
+    const cheio = selecionadas.length >= LIMITE;
 
-    botaoContinuar.disabled = total === 0;
+    botaoContinuar.disabled = selecionadas.length === 0;
 
-    // Com 3 escolhidas, as outras ficam em pausa (dá para desmarcar e trocar).
     frases.forEach((frase) => {
-        const pausada = cheio && frase.getAttribute("aria-pressed") !== "true";
-        frase.setAttribute("aria-disabled", String(pausada));
+        const marcada = selecionadas.includes(frase);
+        frase.setAttribute("aria-pressed", String(marcada));
+        // Com 3 escolhidas, as outras ficam em pausa (dá para desmarcar e trocar).
+        frase.setAttribute("aria-disabled", String(cheio && !marcada));
     });
 
-    salvar(escolhidas().map((frase) => frase.textContent.trim()));
+    salvar(selecionadas.map(textoDa));
 }
 
 function alternar(frase) {
-    const marcada = frase.getAttribute("aria-pressed") === "true";
-
-    if (!marcada && escolhidas().length >= LIMITE) {
+    if (selecionadas.includes(frase)) {
+        // já marcada: tira da lista
+        selecionadas = selecionadas.filter((outra) => outra !== frase);
+    } else if (selecionadas.length < LIMITE) {
+        // nova: entra no fim da lista
+        selecionadas.push(frase);
+    } else {
         return; // limite atingido: ignora com calma, sem alerta
     }
 
-    frase.setAttribute("aria-pressed", String(!marcada));
     atualizar();
 }
 
 
+/* --- 2. Emoção principal ----------------------------------- */
+
+// A emoção que mais aparece nas frases escolhidas.
+// Empate: vence a que apareceu primeiro na ordem de escolha.
+function emocaoPrincipal() {
+    const contagem = {};
+    selecionadas.forEach((frase) => {
+        const emocao = frase.dataset.emocao;
+        contagem[emocao] = (contagem[emocao] || 0) + 1;
+    });
+
+    let principal = null;
+    selecionadas.forEach((frase) => {
+        const emocao = frase.dataset.emocao;
+        // ">" (e não ">=") mantém a primeira em caso de empate
+        if (principal === null || contagem[emocao] > contagem[principal]) {
+            principal = emocao;
+        }
+    });
+
+    return principal;
+}
+
+
+/* --- 3. Navegação entre telas ------------------------------ */
+
+function mostrarTela(id) {
+    document.querySelectorAll(".tela").forEach((tela) => {
+        tela.hidden = tela.id !== id;
+    });
+
+    window.scrollTo(0, 0);
+
+    // Leva o foco ao título da nova tela, para quem usa
+    // teclado ou leitor de tela saber que a tela mudou.
+    document.querySelector("#" + id + " h1").focus();
+}
+
+botaoContinuar.addEventListener("click", () => {
+    const emocao = emocaoPrincipal();
+    etiquetaEmocao.textContent = NOMES_EMOCOES[emocao];
+    etiquetaEmocao.dataset.emocao = emocao; // a cor da etiqueta vem no Passo 5c
+    mostrarTela("tela-contexto");
+});
+
+// Voltar: as frases continuam marcadas. Trocar não é erro.
+botaoVoltar.addEventListener("click", () => {
+    mostrarTela("tela-frases");
+});
+
+
 /* --- início ------------------------------------------------ */
 
-const salvas = recuperar().slice(0, LIMITE);
+// Recupera as frases salvas, mantendo a ordem em que foram escolhidas.
+selecionadas = recuperar()
+    .map((texto) => frases.find((frase) => textoDa(frase) === texto))
+    .filter(Boolean) // descarta textos que não existem mais na tela
+    .slice(0, LIMITE);
+
 frases.forEach((frase) => {
-    if (salvas.includes(frase.textContent.trim())) {
-        frase.setAttribute("aria-pressed", "true");
-    }
     frase.addEventListener("click", () => alternar(frase));
 });
 

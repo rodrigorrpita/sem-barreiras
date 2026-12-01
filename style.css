@@ -59,6 +59,18 @@ body {
     background: linear-gradient(180deg, var(--creme) 0%, var(--creme) 40%, var(--salvia) 100%);
 }
 
+/* garante que o atributo hidden esconda mesmo elementos com display próprio
+   (ex.: .tela usa display: flex, que venceria o hidden do navegador) */
+[hidden] {
+    display: none !important;
+}
+
+/* títulos recebem foco pelo JavaScript ao trocar de tela;
+   não são clicáveis, então não precisam de contorno */
+h1[tabindex="-1"]:focus {
+    outline: none;
+}
+
 /* botões não herdam a fonte da página por padrão */
 button {
     font: inherit;
@@ -178,6 +190,17 @@ a {
     border: none;
     text-decoration: underline;
     text-underline-offset: 0.2em;
+}
+
+
+/* "Voltar" — discreto, à esquerda, sempre visível na Tela 2 */
+.voltar {
+    align-self: flex-start;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.25rem;
+    color: var(--texto-suave);
+    background: transparent;
+    border: none;
 }
 
 
