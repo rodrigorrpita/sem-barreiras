@@ -42,7 +42,17 @@
             <h1 tabindex="-1">O que está mais ligado a isso?</h1>
             <p class="subtitulo">Escolha até 2. Sem pressa.</p>
 
-            <!-- opções de contexto, saídas e porta de cuidado: Passo 5b -->
+            <!-- as 6 opções mudam conforme a emoção: o JavaScript preenche este grupo -->
+            <div class="contextos" id="lista-contextos" role="group" aria-label="O que está ligado ao que você sente"></div>
+
+            <div class="saidas-fixas" role="group" aria-label="Outras respostas">
+                <button type="button" class="saida-fixa" data-saida="nao-sei" aria-pressed="false">Não sei explicar</button>
+                <button type="button" class="saida-fixa" data-saida="prefiro-nao-dizer" aria-pressed="false">Prefiro não dizer agora</button>
+            </div>
+
+            <button type="button" class="porta-cuidado" id="botao-cuidado-contexto">Perdi alguém ou uma tristeza que não passa</button>
+
+            <button type="button" class="botao-principal" id="botao-continuar-contexto" disabled>Continuar</button>
         </main>
 
         <footer class="rodape">

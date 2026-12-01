@@ -16,10 +16,48 @@ const NOMES_EMOCOES = {
     "excesso-de-tela": "Excesso de tela",
 };
 
+// As 6 opções da Tela 2 para cada emoção, sempre na mesma ordem
+// (a tela fica previsível). Textos do documento da Tela 2.
+const CONTEXTOS = {
+    "inseguranca": [
+        "Trabalho ou carreira",
+        "Relacionamento",
+        "Aparência ou corpo",
+        "Comparação com outros",
+        "Não sou bom o bastante",
+        "Futuro incerto",
+    ],
+    "ansiedade": [
+        "Algo que vai acontecer",
+        "Trabalho ou estudos",
+        "Dinheiro",
+        "Saúde",
+        "Relações",
+        "Coisa demais ao mesmo tempo",
+    ],
+    "comparacao": [
+        "Vida e conquistas dos outros",
+        "Aparência",
+        "Sucesso profissional",
+        "Relacionamentos alheios",
+        "Curtidas e reações",
+        "Minha vida parece pouco",
+    ],
+    "excesso-de-tela": [
+        "Redes sociais sem parar",
+        "Notícias que pesam",
+        "Trabalho no celular",
+        "Sono prejudicado",
+        "Não consigo largar",
+        "Longe das pessoas",
+    ],
+};
+
 const frases = Array.from(document.querySelectorAll(".frase"));
 const botaoContinuar = document.getElementById("botao-continuar");
 const botaoVoltar = document.getElementById("botao-voltar");
 const etiquetaEmocao = document.getElementById("etiqueta-emocao");
+const listaContextos = document.getElementById("lista-contextos");
 
 // Frases escolhidas, NA ORDEM em que foram tocadas.
 // A ordem importa: no empate, vale a frase marcada primeiro.
@@ -109,6 +147,24 @@ function emocaoPrincipal() {
 }
 
 
+/* --- Tela 2: montar as opções da emoção -------------------- */
+
+// Cria os 6 botões de contexto da emoção, do zero.
+// (O comportamento de marcar/desmarcar vem no Passo 5d.)
+function montarContextos(emocao) {
+    listaContextos.replaceChildren(); // limpa as opções da vez anterior
+
+    CONTEXTOS[emocao].forEach((texto) => {
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "contexto";
+        botao.setAttribute("aria-pressed", "false");
+        botao.textContent = texto;
+        listaContextos.append(botao);
+    });
+}
+
+
 /* --- 3. Navegação entre telas ------------------------------ */
 
 function mostrarTela(id) {
@@ -127,6 +183,7 @@ botaoContinuar.addEventListener("click", () => {
     const emocao = emocaoPrincipal();
     etiquetaEmocao.textContent = NOMES_EMOCOES[emocao];
     etiquetaEmocao.dataset.emocao = emocao; // a cor da etiqueta vem no Passo 5c
+    montarContextos(emocao);
     mostrarTela("tela-contexto");
 });
 
