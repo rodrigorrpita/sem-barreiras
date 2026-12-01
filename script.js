@@ -2,11 +2,15 @@
    SEM BARREIRAS — comportamento
    1. Tela 1: escolher frases (até 3) e guardar no aparelho
    2. Emoção principal: a que mais aparece nas frases escolhidas
+   Tela 2: escolher contextos (até 2) ou uma saída fixa
    3. Navegação: mostrar uma tela e esconder as outras
    ========================================================= */
 
 const LIMITE = 3;
 const CHAVE = "sem-barreiras:frases";
+
+const LIMITE_CONTEXTOS = 2;
+const CHAVE_CONTEXTO = "sem-barreiras:contexto";
 
 // nome de cada emoção como aparece para a pessoa
 const NOMES_EMOCOES = {
@@ -58,27 +62,34 @@ const botaoContinuar = document.getElementById("botao-continuar");
 const botaoVoltar = document.getElementById("botao-voltar");
 const etiquetaEmocao = document.getElementById("etiqueta-emocao");
 const listaContextos = document.getElementById("lista-contextos");
+const saidasFixas = Array.from(document.querySelectorAll(".saida-fixa"));
+const botaoContinuarContexto = document.getElementById("botao-continuar-contexto");
 
 // Frases escolhidas, NA ORDEM em que foram tocadas.
 // A ordem importa: no empate, vale a frase marcada primeiro.
 let selecionadas = [];
+
+// Estado da Tela 2
+let emocaoAtual = null;
+let contextosEscolhidos = []; // na ordem de escolha: o primeiro é o mais antigo
+let saidaEscolhida = null;    // o botão da saída fixa marcada, ou null
 
 
 /* --- guardar e recuperar ----------------------------------- */
 
 // O localStorage pode falhar (modo privado, armazenamento cheio).
 // Se falhar, o app segue funcionando — só não lembra das escolhas.
-function salvar(textos) {
+function salvar(chave, valor) {
     try {
-        localStorage.setItem(CHAVE, JSON.stringify(textos));
+        localStorage.setItem(chave, JSON.stringify(valor));
     } catch (erro) {
         /* sem armazenamento: tudo bem */
     }
 }
 
-function recuperar() {
+function recuperar(chave) {
     try {
-        const salvo = JSON.parse(localStorage.getItem(CHAVE));
+        const salvo = JSON.parse(localStorage.getItem(chave));
         return Array.isArray(salvo) ? salvo : [];
     } catch (erro) {
         return [];
@@ -105,7 +116,7 @@ function atualizar() {
         frase.setAttribute("aria-disabled", String(cheio && !marcada));
     });
 
-    salvar(selecionadas.map(textoDa));
+    salvar(CHAVE, selecionadas.map(textoDa));
 }
 
 function alternar(frase) {
@@ -147,21 +158,84 @@ function emocaoPrincipal() {
 }
 
 
-/* --- Tela 2: montar as opções da emoção -------------------- */
+/* --- Tela 2: contextos e saídas fixas ---------------------- */
 
-// Cria os 6 botões de contexto da emoção, do zero.
-// (O comportamento de marcar/desmarcar vem no Passo 5d.)
+// Cria os 6 botões de contexto da emoção, do zero,
+// e começa a Tela 2 sem nada marcado.
 function montarContextos(emocao) {
+    emocaoAtual = emocao;
+    contextosEscolhidos = [];
+    saidaEscolhida = null;
+
     listaContextos.replaceChildren(); // limpa as opções da vez anterior
 
     CONTEXTOS[emocao].forEach((texto) => {
         const botao = document.createElement("button");
         botao.type = "button";
         botao.className = "contexto";
-        botao.setAttribute("aria-pressed", "false");
         botao.textContent = texto;
+        botao.addEventListener("click", () => alternarContexto(botao));
         listaContextos.append(botao);
     });
+
+    atualizarContexto();
+}
+
+// Atualiza tudo que depende do que está marcado na Tela 2.
+function atualizarContexto() {
+    listaContextos.querySelectorAll(".contexto").forEach((botao) => {
+        botao.setAttribute("aria-pressed", String(contextosEscolhidos.includes(botao)));
+    });
+
+    saidasFixas.forEach((botao) => {
+        botao.setAttribute("aria-pressed", String(botao === saidaEscolhida));
+    });
+
+    // ativo com 1 ou 2 contextos, ou com uma saída fixa marcada
+    botaoContinuarContexto.disabled =
+        contextosEscolhidos.length === 0 && saidaEscolhida === null;
+}
+
+function alternarContexto(botao) {
+    saidaEscolhida = null; // marcar um contexto desmarca as saídas fixas
+
+    if (contextosEscolhidos.includes(botao)) {
+        contextosEscolhidos = contextosEscolhidos.filter((outro) => outro !== botao);
+    } else {
+        contextosEscolhidos.push(botao);
+        // passou do limite: a escolha mais antiga sai, sem mensagem de erro
+        if (contextosEscolhidos.length > LIMITE_CONTEXTOS) {
+            contextosEscolhidos.shift();
+        }
+    }
+
+    atualizarContexto();
+}
+
+function alternarSaida(botao) {
+    contextosEscolhidos = []; // uma saída fixa desmarca todo o resto
+    saidaEscolhida = saidaEscolhida === botao ? null : botao;
+
+    atualizarContexto();
+
+    // "Prefiro não dizer agora" avança na hora, sem pedir confirmação
+    if (saidaEscolhida && saidaEscolhida.dataset.saida === "prefiro-nao-dizer") {
+        avancarDaTela2();
+    }
+}
+
+// Guarda só o necessário: a emoção, de 0 a 2 contextos e a saída usada.
+function avancarDaTela2() {
+    const respostas = {
+        emocao: emocaoAtual,
+        contextos: contextosEscolhidos.map(textoDa),
+        saida: saidaEscolhida ? saidaEscolhida.dataset.saida : null,
+    };
+
+    salvar(CHAVE_CONTEXTO, respostas);
+
+    // A Tela 3 ainda não existe: por enquanto, mostramos no Console (F12).
+    console.log("Avançar para a Tela 3 com:", respostas);
 }
 
 
@@ -192,11 +266,17 @@ botaoVoltar.addEventListener("click", () => {
     mostrarTela("tela-frases");
 });
 
+saidasFixas.forEach((botao) => {
+    botao.addEventListener("click", () => alternarSaida(botao));
+});
+
+botaoContinuarContexto.addEventListener("click", avancarDaTela2);
+
 
 /* --- início ------------------------------------------------ */
 
 // Recupera as frases salvas, mantendo a ordem em que foram escolhidas.
-selecionadas = recuperar()
+selecionadas = recuperar(CHAVE)
     .map((texto) => frases.find((frase) => textoDa(frase) === texto))
     .filter(Boolean) // descarta textos que não existem mais na tela
     .slice(0, LIMITE);
