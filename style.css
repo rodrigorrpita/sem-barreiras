@@ -377,6 +377,12 @@ a {
     color: var(--texto-suave);
 }
 
+/* tela "Nem todo sentimento cabe numa palavra": a grade usa a cor de cada emoção */
+.opcao-emocao[data-emocao="inseguranca"]     { background: var(--cor-inseguranca); }
+.opcao-emocao[data-emocao="ansiedade"]       { background: var(--cor-ansiedade); }
+.opcao-emocao[data-emocao="comparacao"]      { background: var(--cor-comparacao); }
+.opcao-emocao[data-emocao="excesso-de-tela"] { background: var(--cor-excesso-de-tela); }
+
 /* entrada em dois tempos, sem pressa: primeiro o nome (fade de ~1s),
    depois o resto da tela. A animação recomeça sempre que a tela aparece. */
 @keyframes surgir {

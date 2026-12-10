@@ -12,6 +12,15 @@ const CHAVE = "sem-barreiras:frases";
 const LIMITE_CONTEXTOS = 2;
 const CHAVE_CONTEXTO = "sem-barreiras:contexto";
 
+const CHAVE_NAO_MUITO = "sem-barreiras:nao-muito"; // emoções recusadas, sem dados pessoais
+const CHAVE_SEMANA = "sem-barreiras:semana";
+
+// Tela 3: a entrada muda a cada tentativa, sempre como hipótese.
+const ENTRADAS = [
+    "O que você descreveu pode ser",
+    "Talvez esteja mais perto disto:",
+];
+
 // nome de cada emoção como aparece para a pessoa
 const NOMES_EMOCOES = {
     "inseguranca": "Insegurança",
@@ -106,6 +115,13 @@ const listaContextos = document.getElementById("lista-contextos");
 const saidasFixas = Array.from(document.querySelectorAll(".saida-fixa"));
 const botaoContinuarContexto = document.getElementById("botao-continuar-contexto");
 const botaoVoltarRevelacao = document.getElementById("botao-voltar-revelacao");
+const botaoFazSentido = document.getElementById("botao-faz-sentido");
+const botaoNaoMuito = document.getElementById("botao-nao-muito");
+const botaoComecarSemana = document.getElementById("botao-comecar-semana");
+const botaoVoltarSemNome = document.getElementById("botao-voltar-sem-nome");
+const botaoVerEmocoes = document.getElementById("botao-ver-emocoes");
+const gradeEmocoes = document.getElementById("grade-emocoes");
+const botaoSeguirSemNome = document.getElementById("botao-seguir-sem-nome");
 
 // Frases escolhidas, NA ORDEM em que foram tocadas.
 // A ordem importa: no empate, vale a frase marcada primeiro.
@@ -115,6 +131,10 @@ let selecionadas = [];
 let emocaoAtual = null;
 let contextosEscolhidos = []; // na ordem de escolha: o primeiro é o mais antigo
 let saidaEscolhida = null;    // o botão da saída fixa marcada, ou null
+
+// Estado da Tela 3
+let emocaoRevelada = null; // a emoção que está na tela agora
+let tentativa = 0;         // 0 = primeira emoção, 1 = segunda (no máximo duas)
 
 
 /* --- guardar e recuperar ----------------------------------- */
@@ -178,25 +198,26 @@ function alternar(frase) {
 
 /* --- 2. Emoção principal ----------------------------------- */
 
-// A emoção que mais aparece nas frases escolhidas.
+// As emoções das frases escolhidas, da mais provável para a menos.
+// Mais provável = aparece em mais frases.
 // Empate: vence a que apareceu primeiro na ordem de escolha.
-function emocaoPrincipal() {
+function emocoesPorPeso() {
     const contagem = {};
+    const ordem = []; // cada emoção uma vez, na ordem em que apareceu
     selecionadas.forEach((frase) => {
         const emocao = frase.dataset.emocao;
+        if (!contagem[emocao]) {
+            ordem.push(emocao);
+        }
         contagem[emocao] = (contagem[emocao] || 0) + 1;
     });
 
-    let principal = null;
-    selecionadas.forEach((frase) => {
-        const emocao = frase.dataset.emocao;
-        // ">" (e não ">=") mantém a primeira em caso de empate
-        if (principal === null || contagem[emocao] > contagem[principal]) {
-            principal = emocao;
-        }
-    });
+    // o sort mantém a ordem original entre empatadas
+    return ordem.sort((a, b) => contagem[b] - contagem[a]);
+}
 
-    return principal;
+function emocaoPrincipal() {
+    return emocoesPorPeso()[0] || null;
 }
 
 
@@ -276,6 +297,7 @@ function avancarDaTela2() {
 
     salvar(CHAVE_CONTEXTO, respostas);
 
+    tentativa = 0; // vindo da Tela 2, a revelação sempre recomeça
     montarRevelacao(emocaoAtual);
     mostrarTela("tela-revelacao");
 }
@@ -293,18 +315,89 @@ function fraseEspelho(emocao) {
 function montarRevelacao(emocao) {
     const textos = TEXTOS_REVELACAO[emocao];
     const nome = document.getElementById("revelacao-nome");
+    const espelho = document.getElementById("revelacao-espelho");
+    const frase = fraseEspelho(emocao);
 
+    emocaoRevelada = emocao;
+
+    document.getElementById("revelacao-entrada").textContent = ENTRADAS[tentativa];
     nome.textContent = NOMES_EMOCOES[emocao];
     nome.dataset.emocao = emocao; // o CSS usa isto para a cor do cartão
 
-    document.getElementById("revelacao-espelho").textContent =
-        "“" + textoDa(fraseEspelho(emocao)) + "”";
+    // sem frase dessa emoção, o espelho some em vez de inventar uma
+    espelho.textContent = frase ? "“" + textoDa(frase) + "”" : "";
+    espelho.hidden = !frase;
+
+    // a cada emoção nova, nenhuma resposta vem marcada
+    botaoFazSentido.setAttribute("aria-pressed", "false");
+    botaoNaoMuito.setAttribute("aria-pressed", "false");
+
     document.getElementById("revelacao-explicacao").textContent = textos.explicacao;
     document.getElementById("revelacao-acolhimento").textContent = textos.acolhimento;
 
     document.getElementById("gancho-filosofia").textContent = textos.ganchos.filosofia;
     document.getElementById("gancho-espiritualidade").textContent = textos.ganchos.espiritualidade;
     document.getElementById("gancho-ciencia").textContent = textos.ganchos.ciencia;
+}
+
+// "Faz sentido": marca a resposta e leva com calma até o convite da semana.
+function fazSentido() {
+    botaoFazSentido.setAttribute("aria-pressed", "true");
+    botaoNaoMuito.setAttribute("aria-pressed", "false");
+
+    botaoComecarSemana.scrollIntoView({ behavior: "smooth", block: "center" });
+    botaoComecarSemana.focus({ preventScroll: true });
+}
+
+// "Não muito": no máximo duas tentativas. Discordar não é erro.
+function naoMuito() {
+    // registro anônimo: só a emoção recusada, para calibrar frases e emoções
+    salvar(CHAVE_NAO_MUITO, [...recuperar(CHAVE_NAO_MUITO), emocaoRevelada]);
+
+    const segunda = emocoesPorPeso()[1];
+
+    if (tentativa === 0 && segunda) {
+        tentativa = 1;
+        montarRevelacao(segunda);
+        mostrarTela("tela-revelacao"); // reinicia a entrada lenta do nome
+    } else {
+        // sem segunda emoção, ou já na segunda: para de adivinhar
+        mostrarTela("tela-sem-nome");
+    }
+}
+
+
+/* --- Tela "Nem todo sentimento cabe numa palavra" ---------- */
+
+// Uma opção para cada emoção, na cor dela.
+function montarGradeEmocoes() {
+    Object.keys(NOMES_EMOCOES).forEach((emocao) => {
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "contexto opcao-emocao";
+        botao.dataset.emocao = emocao;
+        botao.textContent = NOMES_EMOCOES[emocao];
+        botao.addEventListener("click", () => irParaSemana(emocao));
+        gradeEmocoes.append(botao);
+    });
+}
+
+function alternarGradeEmocoes() {
+    const abrir = gradeEmocoes.hidden;
+    gradeEmocoes.hidden = !abrir;
+    botaoVerEmocoes.setAttribute("aria-expanded", String(abrir));
+}
+
+
+/* --- Saída para a semana (Tela 4) -------------------------- */
+
+// emocao = null quando a pessoa segue sem nome (semana de acolhimento geral).
+function irParaSemana(emocao) {
+    const semana = { emocao: emocao };
+    salvar(CHAVE_SEMANA, semana);
+
+    // A Tela 4 ainda não existe: por enquanto, mostramos no Console (F12).
+    console.log("Avançar para a Tela 4 com:", semana);
 }
 
 
@@ -346,6 +439,18 @@ botaoVoltarRevelacao.addEventListener("click", () => {
     mostrarTela("tela-contexto");
 });
 
+botaoFazSentido.addEventListener("click", fazSentido);
+botaoNaoMuito.addEventListener("click", naoMuito);
+botaoComecarSemana.addEventListener("click", () => irParaSemana(emocaoRevelada));
+
+// Voltar daqui: reabre a última emoção mostrada, como estava.
+botaoVoltarSemNome.addEventListener("click", () => {
+    mostrarTela("tela-revelacao");
+});
+
+botaoVerEmocoes.addEventListener("click", alternarGradeEmocoes);
+botaoSeguirSemNome.addEventListener("click", () => irParaSemana(null));
+
 
 /* --- início ------------------------------------------------ */
 
@@ -359,4 +464,5 @@ frases.forEach((frase) => {
     frase.addEventListener("click", () => alternar(frase));
 });
 
+montarGradeEmocoes();
 atualizar();

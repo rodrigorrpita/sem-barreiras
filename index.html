@@ -100,6 +100,21 @@
             </section>
         </main>
 
+        <!-- depois de dois "Não muito": a tela para de adivinhar e devolve a escolha -->
+        <main class="tela" id="tela-sem-nome" hidden>
+            <button type="button" class="voltar" id="botao-voltar-sem-nome"><span aria-hidden="true">←</span> Voltar</button>
+
+            <h1 tabindex="-1">Tudo bem. Nem todo sentimento cabe numa palavra.</h1>
+            <p class="subtitulo">Você pode olhar todas as emoções e escolher a que mais parece com você, ou seguir sem nome.</p>
+
+            <button type="button" class="confirmar" id="botao-ver-emocoes" aria-expanded="false" aria-controls="grade-emocoes">Ver todas as emoções</button>
+
+            <!-- a grade é preenchida pelo JavaScript, com todas as emoções -->
+            <div class="contextos" id="grade-emocoes" role="group" aria-label="Todas as emoções" hidden></div>
+
+            <button type="button" class="saida-fixa" id="botao-seguir-sem-nome">Seguir sem nome</button>
+        </main>
+
         <footer class="rodape">
             <p class="privacidade">O que você marca aqui fica só no seu aparelho.</p>
             <p class="apoio">Quer conversar com alguém? <a href="tel:188">CVV 188</a></p>
