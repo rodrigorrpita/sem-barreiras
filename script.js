@@ -3,6 +3,7 @@
    1. Tela 1: escolher frases (até 3) e guardar no aparelho
    2. Emoção principal: a que mais aparece nas frases escolhidas
    Tela 2: escolher contextos (até 2) ou uma saída fixa
+   Tela 3: revelação da emoção · Tela 4: a semana, um passo por dia
    3. Navegação: mostrar uma tela e esconder as outras
    ========================================================= */
 
@@ -107,6 +108,131 @@ const TEXTOS_REVELACAO = {
     },
 };
 
+/* --- Tela 4: conteúdo das semanas -------------------------- */
+
+// Os três caminhos, na ordem usada nos passos 3 e 5.
+const CAMINHOS = {
+    "filosofia": "Filosofia",
+    "espiritualidade": "Espiritualidade",
+    "ciencia": "Ciência",
+};
+const ORDEM_CAMINHOS = Object.keys(CAMINHOS);
+
+// Quem marca este contexto na Tela 2 recebe a versão lenta (4 passos).
+const CONTEXTO_LENTO = "Uma perda ou mudança de fase";
+
+// Versão lenta: ações de presença no lugar de tarefas, uma por reflexão.
+const ACOES_PRESENCA = [
+    "repare em um momento em que o peso diminuiu um pouco, mesmo que por pouco tempo.",
+    "faça uma coisa simples com calma, como tomar um café sem o celular.",
+    "diga a alguém de confiança que os dias não têm sido fáceis. Não precisa explicar mais que isso.",
+];
+
+// Respostas de cada pergunta: o valor guardado e o texto do botão.
+const RESPOSTAS_DIA = [
+    { valor: "ajudou", texto: "Ajudou" },
+    { valor: "um-pouco", texto: "Um pouco" },
+    { valor: "nao-muito", texto: "Não muito" },
+];
+const RESPOSTAS_FINAIS = [
+    { valor: "mais-leve", texto: "Mais leve" },
+    { valor: "igual", texto: "Igual" },
+    { valor: "mais-pesado", texto: "Mais pesado" },
+];
+
+// Semana modelo: insegurança (documento da Tela 4, primeira versão).
+// Os nomes e as datas citados precisam ser conferidos antes de publicar.
+const SEMANAS = {
+    "inseguranca": {
+        reflexoes: {
+            filosofia: {
+                titulo: "Anotações de um imperador",
+                paragrafos: [
+                    "Marco Aurélio governava o Império Romano e, ainda assim, escrevia lembretes para si mesmo sobre como atravessar o dia. Esses cadernos não eram para ser publicados. Hoje são conhecidos como Meditações.",
+                    "Uma ideia volta várias vezes neles: o que os outros pensam não está nas suas mãos, e o que você faz com a tarefa de hoje está. A dúvida não sumia. Ele só escolhia para onde olhar.",
+                ],
+                acao: "escolha uma tarefa pequena e faça só ela, sem se perguntar como vai ser avaliada.",
+            },
+            espiritualidade: {
+                titulo: "O que já te sustenta",
+                paragrafos: [
+                    "Muitas tradições, religiosas ou não, têm um gesto em comum: parar por um instante e lembrar do que já está presente. Uma pessoa, uma capacidade, algo que deu certo quando parecia que não daria.",
+                    "A insegurança costuma olhar para o que falta. Esse gesto não nega a falta. Só lembra que ela não é a história inteira.",
+                ],
+                acao: "feche os olhos por um minuto e lembre de três coisas que te sustentam. Pode ser uma pessoa, um lugar, algo que você sabe fazer.",
+            },
+            ciencia: {
+                rotulo: "Mente e ciência",
+                titulo: "Bastidores e palco",
+                paragrafos: [
+                    "Em 1954, o psicólogo Leon Festinger descreveu algo que fazemos quase sem perceber: avaliar a nós mesmos pela comparação com os outros. A comparação é desigual. De nós, conhecemos cada dúvida e cada ensaio. Dos outros, vemos só o que foi mostrado.",
+                    "Em 1978, as psicólogas Pauline Clance e Suzanne Imes deram nome à sensação de ser uma fraude mesmo com provas do contrário. Elas a observaram em pessoas com conquistas reais.",
+                ],
+                acao: "quando se pegar se comparando com alguém, complete a frase “Eu só estou vendo o palco de...”.",
+            },
+        },
+        // dias de ponte: passos 2, 4 e 6
+        pontes: [
+            {
+                texto: "Ontem você olhou para isso com calma. Hoje não tem leitura nova, só um reparo.",
+                acao: "repare em um momento do dia em que a insegurança aparece. Só note onde e quando, sem tentar mudar.",
+            },
+            {
+                texto: "A insegurança fala alto, mas raramente apresenta provas.",
+                acao: "lembre de uma coisa que você fez nos últimos meses e que, antes, achava que não daria conta.",
+            },
+            {
+                texto: "Coragem pequena também conta.",
+                acao: "faça uma coisa pequena que você vem adiando por medo de não fazer bem. Feita já serve.",
+            },
+        ],
+        fechamento: "Você passou alguns dias olhando para algo que muita gente evita olhar. A insegurança pode voltar, e costuma voltar. Agora você a reconhece quando ela chega.",
+        livros: [
+            { titulo: "Meditações", autor: "Marco Aurélio", linha: "Para quando a dúvida vem de dentro, e não dos outros." },
+            { titulo: "A coragem de ser imperfeito", autor: "Brené Brown", linha: "Para quando o medo de errar impede de começar." },
+            { titulo: "Autocompaixão", autor: "Kristin Neff", linha: "Para quando a voz mais dura é a sua." },
+        ],
+    },
+};
+
+// Semana Recomeços (acolhimento geral): temas do documento, textos ainda por escrever.
+const GANCHOS_RECOMECOS = {
+    filosofia: "Um dia de cada vez",
+    espiritualidade: "Presença",
+    ciencia: "Gentileza consigo",
+};
+
+const RASCUNHO = "(Rascunho: o texto deste passo ainda vai ser escrito.)";
+const RASCUNHO_ACAO = "(rascunho: micro-ação a escrever.)";
+
+// Semana ainda não escrita: mesma estrutura, com textos marcados como rascunho.
+function semanaRascunho(ganchos) {
+    const reflexoes = {};
+    ORDEM_CAMINHOS.forEach((caminho) => {
+        reflexoes[caminho] = { titulo: ganchos[caminho], paragrafos: [RASCUNHO], acao: RASCUNHO_ACAO };
+    });
+
+    return {
+        reflexoes: reflexoes,
+        pontes: [0, 1, 2].map(() => ({ texto: RASCUNHO, acao: RASCUNHO_ACAO })),
+        fechamento: RASCUNHO,
+        livros: [],
+    };
+}
+
+function conteudoDaSemana(semana) {
+    if (SEMANAS[semana]) {
+        return SEMANAS[semana];
+    }
+    return semana === "acolhimento"
+        ? semanaRascunho(GANCHOS_RECOMECOS)
+        : semanaRascunho(TEXTOS_REVELACAO[semana].ganchos);
+}
+
+function ganchosDaSemana(semana) {
+    return semana === "acolhimento" ? GANCHOS_RECOMECOS : TEXTOS_REVELACAO[semana].ganchos;
+}
+
 const frases = Array.from(document.querySelectorAll(".frase"));
 const botaoContinuar = document.getElementById("botao-continuar");
 const botaoVoltar = document.getElementById("botao-voltar");
@@ -122,6 +248,14 @@ const botaoVoltarSemNome = document.getElementById("botao-voltar-sem-nome");
 const botaoVerEmocoes = document.getElementById("botao-ver-emocoes");
 const gradeEmocoes = document.getElementById("grade-emocoes");
 const botaoSeguirSemNome = document.getElementById("botao-seguir-sem-nome");
+const botaoPrefiroNaoDizer = document.getElementById("botao-prefiro-nao-dizer");
+const listaLivros = document.getElementById("lista-livros");
+const botaoLivros = document.getElementById("botao-livros");
+const botaoApagar = document.getElementById("botao-apagar");
+const confirmarApagar = document.getElementById("confirmar-apagar");
+const gradeNomear = document.getElementById("grade-nomear");
+const resumo = document.getElementById("resumo");
+const botaoResumo = document.getElementById("botao-resumo");
 
 // Frases escolhidas, NA ORDEM em que foram tocadas.
 // A ordem importa: no empate, vale a frase marcada primeiro.
@@ -135,6 +269,11 @@ let saidaEscolhida = null;    // o botão da saída fixa marcada, ou null
 // Estado da Tela 3
 let emocaoRevelada = null; // a emoção que está na tela agora
 let tentativa = 0;         // 0 = primeira emoção, 1 = segunda (no máximo duas)
+
+// Estado da Tela 4 (o que fica guardado no aparelho), ou null sem semana.
+// { semana, lenta, passo, ultimaVisita, respostas, primeiroCartao, convite }
+let estado = null;
+let passoVisto = 1; // o passo aberto na tela: o de hoje ou um anterior
 
 
 /* --- guardar e recuperar ----------------------------------- */
@@ -155,6 +294,24 @@ function recuperar(chave) {
         return Array.isArray(salvo) ? salvo : [];
     } catch (erro) {
         return [];
+    }
+}
+
+// Igual a recuperar(), mas para objetos. Sem nada válido, devolve null.
+function recuperarObjeto(chave) {
+    try {
+        const salvo = JSON.parse(localStorage.getItem(chave));
+        return salvo && typeof salvo === "object" && !Array.isArray(salvo) ? salvo : null;
+    } catch (erro) {
+        return null;
+    }
+}
+
+function remover(chave) {
+    try {
+        localStorage.removeItem(chave);
+    } catch (erro) {
+        /* sem armazenamento: tudo bem */
     }
 }
 
@@ -281,9 +438,10 @@ function alternarSaida(botao) {
 
     atualizarContexto();
 
-    // "Prefiro não dizer agora" avança na hora, sem pedir confirmação
+    // "Prefiro não dizer agora" avança na hora, sem pedir confirmação,
+    // direto para a semana Recomeços: sem revelação e sem convite para nomear
     if (saidaEscolhida && saidaEscolhida.dataset.saida === "prefiro-nao-dizer") {
-        avancarDaTela2();
+        irParaSemana(null, { semConvite: true });
     }
 }
 
@@ -370,15 +528,16 @@ function naoMuito() {
 /* --- Tela "Nem todo sentimento cabe numa palavra" ---------- */
 
 // Uma opção para cada emoção, na cor dela.
-function montarGradeEmocoes() {
+// Usada aqui e no convite para nomear da Tela 4.
+function montarGradeEmocoes(grade, aoEscolher) {
     Object.keys(NOMES_EMOCOES).forEach((emocao) => {
         const botao = document.createElement("button");
         botao.type = "button";
         botao.className = "contexto opcao-emocao";
         botao.dataset.emocao = emocao;
         botao.textContent = NOMES_EMOCOES[emocao];
-        botao.addEventListener("click", () => irParaSemana(emocao));
-        gradeEmocoes.append(botao);
+        botao.addEventListener("click", () => aoEscolher(emocao));
+        grade.append(botao);
     });
 }
 
@@ -389,16 +548,375 @@ function alternarGradeEmocoes() {
 }
 
 
-/* --- Saída para a semana (Tela 4) -------------------------- */
+/* --- Tela 4: sua semana ------------------------------------ */
 
-// emocao = null quando a pessoa segue sem nome (semana de acolhimento geral).
-function irParaSemana(emocao) {
-    const semana = { emocao: emocao };
-    salvar(CHAVE_SEMANA, semana);
-
-    // A Tela 4 ainda não existe: por enquanto, mostramos no Console (F12).
-    console.log("Avançar para a Tela 4 com:", semana);
+// Data de hoje no fuso do aparelho, no formato 2026-12-10.
+function hoje() {
+    const data = new Date();
+    const mes = String(data.getMonth() + 1).padStart(2, "0");
+    const dia = String(data.getDate()).padStart(2, "0");
+    return data.getFullYear() + "-" + mes + "-" + dia;
 }
+
+function guardarSemana() {
+    salvar(CHAVE_SEMANA, estado);
+}
+
+// Lê a semana guardada. Se não houver, ou vier estranha, é um começo normal.
+function carregarSemana() {
+    const salvo = recuperarObjeto(CHAVE_SEMANA);
+    const semanaValida = salvo &&
+        (salvo.semana === "acolhimento" || NOMES_EMOCOES[salvo.semana]) &&
+        Number.isInteger(salvo.passo) && salvo.passo >= 1 &&
+        Array.isArray(salvo.respostas);
+
+    return semanaValida ? salvo : null;
+}
+
+// Começa uma semana nova.
+// emocao = null: semana Recomeços (acolhimento geral, sem nome de emoção).
+// opcoes.semConvite: quem disse "Prefiro não dizer agora" nunca recebe o convite para nomear.
+// opcoes.lenta: mantém o ritmo de uma semana anterior.
+function irParaSemana(emocao, opcoes = {}) {
+    const contexto = recuperarObjeto(CHAVE_CONTEXTO);
+    const marcouPerda = Boolean(contexto && Array.isArray(contexto.contextos) &&
+        contexto.contextos.includes(CONTEXTO_LENTO));
+
+    estado = {
+        semana: emocao || "acolhimento",
+        lenta: opcoes.lenta !== undefined ? opcoes.lenta : marcouPerda,
+        passo: 1,
+        ultimaVisita: hoje(),
+        respostas: [],
+        primeiroCartao: null,
+        convite: emocao || opcoes.semConvite ? "nao" : "pode",
+    };
+
+    // as frases da Tela 1 e os contextos da Tela 2 nunca ficam guardados com a semana
+    remover(CHAVE);
+    remover(CHAVE_CONTEXTO);
+
+    guardarSemana();
+    abrirSemana();
+}
+
+// Avanço por visita, não por calendário: cada novo dia libera um passo.
+// Quem ainda não escolheu o primeiro cartão continua no passo 1.
+function avancarSeNovoDia() {
+    if (estado.ultimaVisita === hoje()) {
+        return;
+    }
+    const abriuOPrimeiro = estado.passo > 1 || estado.primeiroCartao;
+    if (abriuOPrimeiro) {
+        estado.passo = Math.min(estado.passo + 1, planoDaSemana().length);
+    }
+    estado.ultimaVisita = hoje();
+    guardarSemana();
+}
+
+// A ordem das reflexões: primeiro o cartão escolhido, depois os outros.
+function ordemDasReflexoes() {
+    const primeiro = estado.primeiroCartao;
+    return primeiro
+        ? [primeiro, ...ORDEM_CAMINHOS.filter((caminho) => caminho !== primeiro)]
+        : ORDEM_CAMINHOS;
+}
+
+// 7 passos (reflexão, ponte, reflexão, ponte, reflexão, ponte, fechamento)
+// ou, na versão lenta, 4 (as três reflexões e o fechamento).
+function planoDaSemana() {
+    if (estado.lenta) {
+        return [
+            { tipo: "reflexao", indice: 0 },
+            { tipo: "reflexao", indice: 1 },
+            { tipo: "reflexao", indice: 2 },
+            { tipo: "fechamento" },
+        ];
+    }
+    return [
+        { tipo: "reflexao", indice: 0 },
+        { tipo: "ponte", indice: 0 },
+        { tipo: "reflexao", indice: 1 },
+        { tipo: "ponte", indice: 1 },
+        { tipo: "reflexao", indice: 2 },
+        { tipo: "ponte", indice: 2 },
+        { tipo: "fechamento" },
+    ];
+}
+
+function abrirSemana() {
+    passoVisto = estado.passo;
+    montarSemana();
+    mostrarTela("tela-semana");
+}
+
+// Dois "Não muito" seguidos nas respostas do dia.
+function doisNaoMuitoSeguidos() {
+    const ultimas = estado.respostas.filter(Boolean).slice(-2);
+    return ultimas.length === 2 && ultimas.every((resposta) => resposta === "nao-muito");
+}
+
+function paragrafo(texto) {
+    const p = document.createElement("p");
+    p.textContent = texto;
+    return p;
+}
+
+// Monta a Tela 4 inteira a partir do estado.
+function montarSemana() {
+    const conteudo = conteudoDaSemana(estado.semana);
+    const plano = planoDaSemana();
+    const item = plano[passoVisto - 1];
+    const ehHoje = passoVisto === estado.passo;
+    const ehUltimo = passoVisto === plano.length;
+    const escolhendo = passoVisto === 1 && !estado.primeiroCartao;
+    const resposta = estado.respostas[passoVisto - 1] || null;
+    const respondido = ehHoje && resposta !== null;
+
+    // 1. etiqueta
+    const etiqueta = document.getElementById("semana-etiqueta");
+    etiqueta.textContent = "Sua semana · " +
+        (estado.semana === "acolhimento" ? "Recomeços" : NOMES_EMOCOES[estado.semana]);
+    etiqueta.dataset.emocao = estado.semana;
+
+    // 2. progresso (a versão lenta não tem pontinhos nem contagem)
+    montarProgresso(plano.length);
+
+    // 3. conteúdo do dia
+    const titulo = document.getElementById("dia-titulo");
+    const texto = document.getElementById("dia-texto");
+    const cartoes = document.getElementById("dia-cartoes");
+    const acao = document.getElementById("dia-acao");
+    let textoAcao = null;
+
+    titulo.textContent = "";
+    texto.replaceChildren();
+    cartoes.hidden = !escolhendo;
+
+    if (escolhendo) {
+        titulo.textContent = "Por onde você quer começar?";
+        montarCartoesEscolha();
+    } else if (item.tipo === "reflexao") {
+        const caminho = ordemDasReflexoes()[item.indice];
+        const reflexao = conteudo.reflexoes[caminho];
+        titulo.textContent = (reflexao.rotulo || CAMINHOS[caminho]) + " · " + reflexao.titulo;
+        reflexao.paragrafos.forEach((p) => texto.append(paragrafo(p)));
+        textoAcao = estado.lenta ? ACOES_PRESENCA[item.indice] : reflexao.acao;
+    } else if (item.tipo === "ponte") {
+        const ponte = conteudo.pontes[item.indice];
+        texto.append(paragrafo(ponte.texto));
+        textoAcao = ponte.acao;
+    } else {
+        texto.append(paragrafo(conteudo.fechamento)); // último passo: sem ação
+    }
+
+    titulo.hidden = titulo.textContent === "";
+
+    // 4. micro-ação
+    acao.hidden = textoAcao === null;
+    if (textoAcao !== null) {
+        document.getElementById("dia-acao-rotulo").textContent =
+            estado.lenta ? "Se fizer sentido hoje:" : "Para hoje:";
+        document.getElementById("dia-acao-texto").textContent = textoAcao;
+    }
+
+    // 5. pergunta: só no passo de hoje, depois do conteúdo
+    const pergunta = document.getElementById("dia-pergunta");
+    pergunta.hidden = !ehHoje || escolhendo;
+    document.getElementById("dia-pergunta-texto").textContent = ehUltimo
+        ? "Como você se sente em relação a isso agora?"
+        : "Isso te ajudou hoje?";
+    montarRespostas(ehUltimo ? RESPOSTAS_FINAIS : RESPOSTAS_DIA, resposta);
+
+    // 6. despedida, depois da resposta
+    const despedida = document.getElementById("dia-despedida");
+    despedida.hidden = !respondido || ehUltimo;
+    despedida.textContent = estado.lenta
+        ? "Volte quando sentir que é hora. Não tem prazo."
+        : "Amanhã tem mais um passo. Volte quando quiser.";
+
+    // apoio: versão lenta sempre; nas outras, quando o dia pesa
+    document.getElementById("cartao-apoio").hidden = !(
+        estado.lenta ||
+        (ehHoje && doisNaoMuitoSeguidos()) ||
+        (respondido && resposta === "mais-pesado")
+    );
+
+    // convite único para nomear: semana Recomeços, passo 4, depois da resposta
+    document.getElementById("convite-nomear").hidden =
+        !(respondido && estado.convite === "pode" && passoVisto === 4);
+
+    // fim da semana
+    document.getElementById("fim-semana").hidden = !(respondido && ehUltimo);
+
+    document.getElementById("botao-voltar-hoje").hidden = ehHoje;
+
+    montarLivros(conteudo.livros);
+}
+
+function montarProgresso(total) {
+    const progresso = document.getElementById("semana-progresso");
+    progresso.replaceChildren();
+    progresso.hidden = estado.lenta;
+    if (estado.lenta) {
+        return;
+    }
+
+    for (let passo = 1; passo <= total; passo++) {
+        const item = document.createElement("li");
+        let ponto;
+
+        if (passo <= estado.passo) {
+            // passos abertos (anteriores e o de hoje) podem ser revistos
+            ponto = document.createElement("button");
+            ponto.type = "button";
+            ponto.className = "ponto " + (passo === estado.passo ? "hoje" : "feito");
+            ponto.setAttribute("aria-label",
+                passo === estado.passo ? "Passo de hoje" : "Rever um passo anterior");
+            ponto.addEventListener("click", () => {
+                passoVisto = passo;
+                montarSemana();
+                document.getElementById("dia-titulo").focus();
+            });
+            if (passo === passoVisto) {
+                ponto.classList.add("visto");
+                ponto.setAttribute("aria-current", "step");
+            }
+        } else {
+            ponto = document.createElement("span");
+            ponto.className = "ponto";
+            ponto.setAttribute("aria-label", "Passo ainda fechado");
+            ponto.setAttribute("role", "img");
+        }
+
+        item.append(ponto);
+        progresso.append(item);
+    }
+}
+
+// Passo 1: os três cartões fechados da Tela 3, agora para escolher.
+function montarCartoesEscolha() {
+    const cartoes = document.getElementById("dia-cartoes");
+    const ganchos = ganchosDaSemana(estado.semana);
+    cartoes.replaceChildren();
+
+    ORDEM_CAMINHOS.forEach((caminho) => {
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "cartao-semana cartao-escolha";
+
+        const nome = document.createElement("span");
+        nome.className = "caminho";
+        nome.style.display = "block";
+        nome.textContent = CAMINHOS[caminho];
+
+        const gancho = document.createElement("span");
+        gancho.textContent = ganchos[caminho];
+
+        botao.append(nome, gancho);
+        botao.addEventListener("click", () => {
+            estado.primeiroCartao = caminho; // também mostra qual caminho atrai mais
+            guardarSemana();
+            montarSemana();
+            document.getElementById("dia-titulo").focus();
+        });
+        cartoes.append(botao);
+    });
+}
+
+function montarRespostas(opcoes, marcada) {
+    const lugar = document.getElementById("dia-respostas");
+    lugar.replaceChildren();
+
+    opcoes.forEach((opcao) => {
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "confirmar";
+        botao.dataset.valor = opcao.valor;
+        botao.textContent = opcao.texto;
+        botao.setAttribute("aria-pressed", String(opcao.valor === marcada));
+        botao.addEventListener("click", () => responder(opcao.valor));
+        lugar.append(botao);
+    });
+}
+
+// Um toque, sem texto. Dá para trocar a resposta no mesmo dia.
+function responder(valor) {
+    estado.respostas[estado.passo - 1] = valor;
+    guardarSemana();
+    montarSemana();
+    // os botões foram recriados: devolve o foco ao que foi tocado
+    document.querySelector('#dia-respostas [data-valor="' + valor + '"]').focus();
+}
+
+function montarLivros(livros) {
+    botaoLivros.hidden = livros.length === 0;
+    listaLivros.replaceChildren();
+
+    // versão lenta: no máximo 2 livros
+    (estado.lenta ? livros.slice(0, 2) : livros).forEach((livro) => {
+        const item = document.createElement("li");
+        const titulo = document.createElement("strong");
+        titulo.textContent = livro.titulo;
+        const autor = document.createElement("span");
+        autor.className = "autor";
+        autor.textContent = " · " + livro.autor;
+        item.append(titulo, autor, paragrafo(livro.linha));
+        listaLivros.append(item);
+    });
+}
+
+function alternarVisivel(botao, alvo) {
+    const abrir = alvo.hidden;
+    alvo.hidden = !abrir;
+    botao.setAttribute("aria-expanded", String(abrir));
+}
+
+// Resumo local para quem testa: passos abertos e respostas, sem o nome da emoção.
+function montarResumo() {
+    const contagem = {};
+    estado.respostas.filter(Boolean).forEach((resposta) => {
+        contagem[resposta] = (contagem[resposta] || 0) + 1;
+    });
+
+    const lista = document.createElement("ul");
+    [...RESPOSTAS_DIA, ...RESPOSTAS_FINAIS].forEach((opcao) => {
+        if (contagem[opcao.valor]) {
+            const item = document.createElement("li");
+            item.textContent = opcao.texto + ": " + contagem[opcao.valor];
+            lista.append(item);
+        }
+    });
+
+    resumo.replaceChildren(paragrafo("Você abriu " + estado.passo + " passos."), lista);
+}
+
+// Apaga tudo o que o app guardou neste aparelho e recomeça a Tela 1 do zero.
+function apagarTudo() {
+    selecionadas = [];
+    atualizar();
+    [CHAVE, CHAVE_CONTEXTO, CHAVE_NAO_MUITO, CHAVE_SEMANA].forEach(remover);
+    estado = null;
+
+    // fecha o que ficou aberto na Tela 4
+    confirmarApagar.hidden = true;
+    botaoApagar.setAttribute("aria-expanded", "false");
+    resumo.hidden = true;
+    botaoResumo.setAttribute("aria-expanded", "false");
+    listaLivros.hidden = true;
+    botaoLivros.setAttribute("aria-expanded", "false");
+    gradeNomear.hidden = true;
+}
+
+// Só para testar no navegador: no Console (F12), digite semBarreirasNovoDia()
+// e a página recarrega como se fosse o dia seguinte.
+window.semBarreirasNovoDia = function () {
+    if (estado) {
+        estado.ultimaVisita = "2000-01-01";
+        guardarSemana();
+        location.reload();
+    }
+};
 
 
 /* --- 3. Navegação entre telas ------------------------------ */
@@ -451,6 +969,67 @@ botaoVoltarSemNome.addEventListener("click", () => {
 botaoVerEmocoes.addEventListener("click", alternarGradeEmocoes);
 botaoSeguirSemNome.addEventListener("click", () => irParaSemana(null));
 
+// "Prefiro não dizer agora" da Tela 1: semana Recomeços, sem convite para nomear.
+botaoPrefiroNaoDizer.addEventListener("click", () => irParaSemana(null, { semConvite: true }));
+
+// Tela 4
+document.getElementById("botao-voltar-hoje").addEventListener("click", () => {
+    passoVisto = estado.passo;
+    montarSemana();
+    document.getElementById("dia-titulo").focus();
+});
+
+botaoLivros.addEventListener("click", () => alternarVisivel(botaoLivros, listaLivros));
+botaoApagar.addEventListener("click", () => alternarVisivel(botaoApagar, confirmarApagar));
+
+document.getElementById("botao-apagar-nao").addEventListener("click", () => {
+    alternarVisivel(botaoApagar, confirmarApagar);
+    botaoApagar.focus();
+});
+
+document.getElementById("botao-apagar-sim").addEventListener("click", () => {
+    apagarTudo();
+    mostrarTela("tela-frases"); // um começo normal, sem mensagem
+});
+
+// A tela "Como encontrar um psicólogo" ainda não existe.
+document.getElementById("botao-psicologo").addEventListener("click", () => {
+    console.log("Abrir a tela Como encontrar um psicólogo (ainda não existe).");
+});
+
+document.getElementById("botao-quero-nomear").addEventListener("click", () => {
+    gradeNomear.hidden = false;
+    gradeNomear.querySelector("button").focus();
+});
+
+document.getElementById("botao-agora-nao").addEventListener("click", () => {
+    estado.convite = "recusado"; // o convite não volta
+    guardarSemana();
+    montarSemana();
+    document.getElementById("dia-despedida").focus();
+});
+
+// Começar outra semana: volta para a Tela 1, sem nada marcado.
+document.getElementById("botao-outra-semana").addEventListener("click", () => {
+    apagarTudo();
+    mostrarTela("tela-frases");
+});
+
+// Encerrar por aqui: apaga a semana e agradece.
+document.getElementById("botao-encerrar").addEventListener("click", () => {
+    apagarTudo();
+    mostrarTela("tela-fim");
+});
+
+botaoResumo.addEventListener("click", () => {
+    montarResumo();
+    alternarVisivel(botaoResumo, resumo);
+});
+
+document.getElementById("botao-recomecar").addEventListener("click", () => {
+    mostrarTela("tela-frases");
+});
+
 
 /* --- início ------------------------------------------------ */
 
@@ -464,5 +1043,17 @@ frases.forEach((frase) => {
     frase.addEventListener("click", () => alternar(frase));
 });
 
-montarGradeEmocoes();
+montarGradeEmocoes(gradeEmocoes, (emocao) => irParaSemana(emocao));
+
+// Convite para nomear: a semana recomeça com a emoção escolhida, no mesmo ritmo.
+montarGradeEmocoes(gradeNomear, (emocao) => irParaSemana(emocao, { lenta: estado.lenta }));
+
 atualizar();
+
+// Quem já tem uma semana volta direto para ela (Tela 4).
+// Sem semana guardada (aba anônima, limpeza, outro aparelho): começa na Tela 1.
+estado = carregarSemana();
+if (estado) {
+    avancarSeNovoDia();
+    abrirSemana();
+}

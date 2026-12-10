@@ -383,6 +383,187 @@ a {
 .opcao-emocao[data-emocao="comparacao"]      { background: var(--cor-comparacao); }
 .opcao-emocao[data-emocao="excesso-de-tela"] { background: var(--cor-excesso-de-tela); }
 
+/* --- Tela 4: sua semana --- */
+
+/* o título da tela é a etiqueta: pequena, na cor da emoção */
+h1.etiqueta-semana {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* semana Recomeços: sálvia suave, sem cor de emoção */
+.etiqueta[data-emocao="acolhimento"] { background: var(--salvia); border: 1.5px solid var(--salvia-borda); }
+
+/* 7 pontinhos discretos, sem números */
+.progresso {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* área de toque confortável, pontinho pequeno no meio */
+.ponto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.ponto::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--cinza-borda);
+}
+
+.ponto.feito::before { background: var(--salvia-borda); border-color: var(--salvia-borda); }
+.ponto.hoje::before  { background: var(--coral); border-color: var(--coral-escuro); }
+
+/* o passo que está aberto na tela ganha um anel */
+.ponto.visto::before {
+    box-shadow: 0 0 0 3px var(--branco), 0 0 0 4.5px var(--texto-suave);
+}
+
+.dia {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.dia h2 {
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.dia h2:focus {
+    outline: none;
+}
+
+.dia-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    line-height: 1.6;
+}
+
+/* micro-ação: um cartão branco, sem botão "Concluído" */
+.micro-acao {
+    padding: 1rem 1.25rem;
+    line-height: 1.6;
+    background: var(--branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+/* passo 1: os três cartões viram botões para escolher */
+.cartoes-escolha {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.cartao-escolha {
+    width: 100%;
+    text-align: left;
+    border: 2px solid transparent;
+}
+
+.botoes-resposta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.botoes-resposta .confirmar {
+    padding-inline: 0.5rem;
+}
+
+.despedida {
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+/* links com cara de pílula (CVV no cartão de apoio) */
+a.confirmar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--texto);
+}
+
+/* apoio: contorno sálvia, sem coral e sem alerta */
+.cartao-apoio,
+.convite-nomear,
+.confirmar-apagar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1.5px solid var(--salvia-borda);
+    border-radius: var(--raio);
+}
+
+.cartao-apoio > p,
+.convite-nomear > p,
+.confirmar-apagar > p {
+    text-align: center;
+}
+
+.fim-semana {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.resumo {
+    padding: 1rem 1.25rem;
+    background: var(--branco);
+    border-radius: var(--raio);
+}
+
+.resumo ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+}
+
+/* rodapé da semana: três links discretos */
+.rodape-semana {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 1rem;
+}
+
+.livros {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.livros li {
+    padding: 0.875rem 1.25rem;
+    background: var(--branco);
+    border-radius: var(--raio);
+}
+
+.livros .autor {
+    color: var(--texto-suave);
+}
+
 /* entrada em dois tempos, sem pressa: primeiro o nome (fade de ~1s),
    depois o resto da tela. A animação recomeça sempre que a tela aparece. */
 @keyframes surgir {

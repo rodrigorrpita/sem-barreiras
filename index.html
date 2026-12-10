@@ -115,8 +115,84 @@
             <button type="button" class="saida-fixa" id="botao-seguir-sem-nome">Seguir sem nome</button>
         </main>
 
+        <!-- Tela 4: a única tela à qual a pessoa volta. O JavaScript monta o passo do dia. -->
+        <main class="tela" id="tela-semana" hidden>
+            <!-- o tema aparece só como etiqueta: "Sua semana · Insegurança" -->
+            <h1 tabindex="-1" class="etiqueta etiqueta-semana" id="semana-etiqueta"></h1>
+
+            <!-- 7 pontinhos, sem números. Os anteriores reabrem o passo daquele dia. -->
+            <ol class="progresso" id="semana-progresso" aria-label="Seus passos da semana"></ol>
+
+            <section class="dia" aria-labelledby="dia-titulo">
+                <h2 tabindex="-1" id="dia-titulo"></h2>
+                <div class="dia-texto" id="dia-texto"></div>
+
+                <!-- só no passo 1: a pessoa escolhe qual cartão abrir primeiro -->
+                <div class="cartoes-escolha" id="dia-cartoes" role="group" aria-label="Caminhos da semana" hidden></div>
+
+                <p class="micro-acao" id="dia-acao"><strong id="dia-acao-rotulo"></strong> <span id="dia-acao-texto"></span></p>
+            </section>
+
+            <div class="confirmacao" id="dia-pergunta" role="group" aria-labelledby="dia-pergunta-texto">
+                <p id="dia-pergunta-texto"></p>
+                <div class="botoes-resposta" id="dia-respostas"></div>
+            </div>
+
+            <p class="despedida" id="dia-despedida" tabindex="-1" hidden></p>
+
+            <!-- apoio: na versão lenta sempre; nas outras, depois de dois "Não muito" ou de "Mais pesado" -->
+            <div class="cartao-apoio" id="cartao-apoio" hidden>
+                <p>Você não precisa passar por isso sozinho. Conversar com alguém pode ajudar.</p>
+                <div class="botoes-confirmacao">
+                    <a class="confirmar" href="tel:188">CVV 188</a>
+                    <button type="button" class="confirmar" id="botao-psicologo">Como encontrar um psicólogo</button>
+                </div>
+            </div>
+
+            <!-- semana Recomeços, passo 4: convite único para nomear -->
+            <div class="convite-nomear" id="convite-nomear" role="group" aria-labelledby="convite-nomear-texto" hidden>
+                <p id="convite-nomear-texto">Quer tentar dar um nome ao que sente?</p>
+                <div class="botoes-confirmacao">
+                    <button type="button" class="confirmar" id="botao-quero-nomear">Quero</button>
+                    <button type="button" class="confirmar" id="botao-agora-nao">Agora não</button>
+                </div>
+                <div class="contextos" id="grade-nomear" role="group" aria-label="Todas as emoções" hidden></div>
+            </div>
+
+            <!-- último passo, depois da resposta final -->
+            <div class="fim-semana" id="fim-semana" hidden>
+                <div class="botoes-confirmacao">
+                    <button type="button" class="confirmar" id="botao-outra-semana">Começar outra semana</button>
+                    <button type="button" class="confirmar" id="botao-encerrar">Encerrar por aqui</button>
+                </div>
+                <button type="button" class="saida" id="botao-resumo" aria-expanded="false" aria-controls="resumo">Ver meu resumo</button>
+                <div class="resumo" id="resumo" hidden></div>
+            </div>
+
+            <button type="button" class="saida" id="botao-voltar-hoje" hidden>Voltar para o passo de hoje</button>
+
+            <nav class="rodape-semana" aria-label="Mais opções da semana">
+                <button type="button" class="saida" id="botao-livros" aria-expanded="false" aria-controls="lista-livros">Para ir mais fundo: livros sobre isso</button>
+                <ul class="livros" id="lista-livros" hidden></ul>
+
+                <button type="button" class="saida" id="botao-apagar" aria-expanded="false" aria-controls="confirmar-apagar">Apagar minha semana</button>
+                <div class="confirmar-apagar" id="confirmar-apagar" hidden>
+                    <p>Apagar tudo o que ficou guardado neste aparelho?</p>
+                    <div class="botoes-confirmacao">
+                        <button type="button" class="confirmar" id="botao-apagar-sim">Apagar</button>
+                        <button type="button" class="confirmar" id="botao-apagar-nao">Cancelar</button>
+                    </div>
+                </div>
+            </nav>
+        </main>
+
+        <main class="tela" id="tela-fim" hidden>
+            <h1 tabindex="-1">Obrigado por ter vindo. A porta fica aberta.</h1>
+            <button type="button" class="saida" id="botao-recomecar">Voltar ao início</button>
+        </main>
+
         <footer class="rodape">
-            <p class="privacidade">O que você marca aqui fica só no seu aparelho.</p>
+            <p class="privacidade">O que você marca aqui fica só no seu aparelho. Não pedimos cadastro e não enviamos nada.</p>
             <p class="apoio">Quer conversar com alguém? <a href="tel:188">CVV 188</a></p>
         </footer>
     </body>
