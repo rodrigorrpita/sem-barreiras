@@ -263,6 +263,139 @@ a {
     box-shadow: var(--sombra-elevada);
 }
 
+/* --- Tela 3: revelação --- */
+
+/* título em dois tempos: entrada pequena, depois o nome grande */
+#tela-revelacao h1 {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    text-align: center;
+}
+
+.entrada {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--texto-suave);
+}
+
+/* nome da emoção — o maior texto da tela, sobre o cartão na cor da emoção */
+.nome-emocao {
+    display: block;
+    padding: 1.75rem 1.25rem;
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    line-height: 1.15;
+    background: var(--branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.nome-emocao[data-emocao="inseguranca"]     { background: var(--cor-inseguranca); }
+.nome-emocao[data-emocao="ansiedade"]       { background: var(--cor-ansiedade); }
+.nome-emocao[data-emocao="comparacao"]      { background: var(--cor-comparacao); }
+.nome-emocao[data-emocao="excesso-de-tela"] { background: var(--cor-excesso-de-tela); }
+
+/* espelho — a frase da própria pessoa, em itálico e cinza suave */
+.espelho {
+    font-style: italic;
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+.explicacao,
+.acolhimento {
+    line-height: 1.6;
+}
+
+/* confirmação — duas pílulas brancas do mesmo tamanho, sem coral */
+.confirmacao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+.confirmacao > p {
+    font-weight: 700;
+}
+
+.botoes-confirmacao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.confirmar {
+    min-height: 3rem;
+    padding: 0.625rem 1rem;
+    background: var(--branco);
+    border: 2px solid transparent;
+    border-radius: var(--raio-pilula);
+    box-shadow: var(--sombra);
+}
+
+/* convite para a semana */
+.convite-semana {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.convite-semana h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+/* cartões fechados, empilhados: só o caminho e o gancho */
+.cartoes-semana {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cartao-semana {
+    padding: 1rem 1.25rem;
+    background: var(--branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.caminho {
+    margin-bottom: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+/* entrada em dois tempos, sem pressa: primeiro o nome (fade de ~1s),
+   depois o resto da tela. A animação recomeça sempre que a tela aparece. */
+@keyframes surgir {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+#tela-revelacao .nome-emocao {
+    animation: surgir 1s ease both 0.4s;
+}
+
+#tela-revelacao .espelho,
+#tela-revelacao .explicacao,
+#tela-revelacao .acolhimento,
+#tela-revelacao .confirmacao,
+#tela-revelacao .convite-semana {
+    animation: surgir 0.8s ease both 1.4s;
+}
+
 
 /* 5. ESTADOS ------------------------------------------------- */
 
@@ -307,9 +440,16 @@ a {
     background: var(--coral-claro);
 }
 
+/* resposta escolhida na Tela 3 — destaque neutro, sem coral */
+.confirmar[aria-pressed="true"] {
+    border-color: var(--texto-suave);
+    box-shadow: var(--sombra-elevada);
+}
+
 .frase,
 .contexto,
 .saida-fixa,
+.confirmar,
 .botao-principal {
     transition: transform 0.2s ease, box-shadow 0.2s ease,
                 background-color 0.2s ease, border-color 0.2s ease,
