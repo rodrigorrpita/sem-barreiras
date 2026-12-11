@@ -564,6 +564,73 @@ a.confirmar {
     color: var(--texto-suave);
 }
 
+/* --- Tela de cuidado: mesmo visual do app, sem vermelho e sem alerta --- */
+
+.abertura-cuidado {
+    line-height: 1.6;
+}
+
+/* o apoio vem depois de um respiro */
+.apoio-cuidado {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+.bloco-cuidado {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background: var(--branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.bloco-cuidado h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+/* Ligar 188 e chat: pílulas com contorno sálvia, sem coral */
+.contorno-salvia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.625rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--texto);
+    border: 1.5px solid var(--salvia-borda);
+    border-radius: var(--raio-pilula);
+}
+
+.caminhos-cuidado {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nome-caminho {
+    font-weight: 700;
+}
+
+.urgencia {
+    font-size: 0.875rem;
+    color: var(--texto-suave);
+}
+
+#tela-cuidado .apoio-cuidado {
+    animation: surgir 0.8s ease both 1.2s;
+}
+
 /* entrada em dois tempos, sem pressa: primeiro o nome (fade de ~1s),
    depois o resto da tela. A animação recomeça sempre que a tela aparece. */
 @keyframes surgir {

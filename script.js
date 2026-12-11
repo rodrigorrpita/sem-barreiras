@@ -1018,7 +1018,7 @@ document.getElementById("botao-outra-semana").addEventListener("click", () => {
 // Encerrar por aqui: apaga a semana e agradece.
 document.getElementById("botao-encerrar").addEventListener("click", () => {
     apagarTudo();
-    mostrarTela("tela-fim");
+    mostrarFim("Obrigado por ter vindo. A porta fica aberta.");
 });
 
 botaoResumo.addEventListener("click", () => {
@@ -1028,6 +1028,39 @@ botaoResumo.addEventListener("click", () => {
 
 document.getElementById("botao-recomecar").addEventListener("click", () => {
     mostrarTela("tela-frases");
+});
+
+// Tela de mensagem final (Encerrar por aqui, Por hoje é só isso).
+function mostrarFim(mensagem) {
+    document.getElementById("fim-mensagem").textContent = mensagem;
+    mostrarTela("tela-fim");
+}
+
+
+/* --- Tela de cuidado --------------------------------------- */
+
+// O toque na porta de cuidado não fica registrado em lugar nenhum.
+// Só lembramos, durante a visita, de qual tela a pessoa veio (para o Voltar).
+let origemCuidado = "tela-frases";
+
+["botao-cuidado", "botao-cuidado-contexto"].forEach((id) => {
+    document.getElementById(id).addEventListener("click", (evento) => {
+        origemCuidado = evento.currentTarget.closest(".tela").id;
+        mostrarTela("tela-cuidado");
+    });
+});
+
+document.getElementById("botao-voltar-cuidado").addEventListener("click", () => {
+    mostrarTela(origemCuidado);
+});
+
+// Ler algo com calma: semana Recomeços na versão lenta, sem nome de emoção.
+document.getElementById("botao-ler-com-calma").addEventListener("click", () => {
+    irParaSemana(null, { semConvite: true, lenta: true });
+});
+
+document.getElementById("botao-por-hoje").addEventListener("click", () => {
+    mostrarFim("Tudo bem. A porta fica aberta.");
 });
 
 

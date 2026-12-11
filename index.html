@@ -186,8 +186,60 @@
             </nav>
         </main>
 
+        <!-- Tela de cuidado: para quem tocou em "Perdi alguém ou uma tristeza que não passa".
+             Acolhe primeiro, sem pergunta. O apoio vem depois de um respiro, como convite. -->
+        <main class="tela" id="tela-cuidado" hidden>
+            <button type="button" class="voltar" id="botao-voltar-cuidado"><span aria-hidden="true">←</span> Voltar</button>
+
+            <h1 tabindex="-1">Obrigado por ter tocado aqui. Não é fácil.</h1>
+            <p class="abertura-cuidado">Algumas dores não cabem em uma semana de reflexões, e não deveriam precisar caber. Elas pedem tempo e, muitas vezes, alguém do lado.</p>
+
+            <div class="apoio-cuidado">
+                <section class="bloco-cuidado" aria-labelledby="titulo-cvv">
+                    <h2 id="titulo-cvv">Conversar com alguém agora</h2>
+                    <p>No CVV, um voluntário escuta você, sem julgar e sem dar conselho. Não precisa estar em crise para ligar, e não precisa dizer seu nome.</p>
+                    <div class="botoes-confirmacao">
+                        <a class="contorno-salvia" href="tel:188">Ligar 188</a>
+                        <a class="contorno-salvia" href="https://cvv.org.br/chat" target="_blank" rel="noopener">Conversar por chat</a>
+                    </div>
+                </section>
+
+                <section class="bloco-cuidado" aria-labelledby="titulo-profissional">
+                    <h2 id="titulo-profissional">Conversar com um profissional, quando você quiser</h2>
+                    <p>Existem caminhos gratuitos. Nenhum exige que você saiba explicar o que sente.</p>
+
+                    <ul class="caminhos-cuidado">
+                        <li>
+                            <p class="nome-caminho">Posto de saúde (UBS)</p>
+                            <p>A porta de entrada do SUS. Você pode dizer só: “Não tenho estado bem e queria conversar com alguém da saúde mental.”</p>
+                        </li>
+                        <li>
+                            <p class="nome-caminho">CAPS</p>
+                            <p>Atende saúde mental pelo SUS. Dá para ir direto, sem encaminhamento.</p>
+                        </li>
+                        <li>
+                            <p class="nome-caminho">Clínica-escola de psicologia</p>
+                            <p>Faculdades atendem de graça ou por um valor baixo. Pode haver fila.</p>
+                        </li>
+                        <li>
+                            <p class="nome-caminho">Pode Falar (13 a 24 anos)</p>
+                            <p>Atendimento online e gratuito para quem tem de 13 a 24 anos. <a href="https://www.podefalar.org.br" target="_blank" rel="noopener">podefalar.org.br</a></p>
+                        </li>
+                    </ul>
+
+                    <p class="urgencia">Se você estiver em perigo agora, ligue <a href="tel:192">192 (SAMU)</a>.</p>
+                </section>
+
+                <!-- duas saídas do mesmo tamanho, nenhuma em coral -->
+                <div class="botoes-confirmacao">
+                    <button type="button" class="confirmar" id="botao-ler-com-calma">Ler algo com calma</button>
+                    <button type="button" class="confirmar" id="botao-por-hoje">Por hoje é só isso</button>
+                </div>
+            </div>
+        </main>
+
         <main class="tela" id="tela-fim" hidden>
-            <h1 tabindex="-1">Obrigado por ter vindo. A porta fica aberta.</h1>
+            <h1 tabindex="-1" id="fim-mensagem">Obrigado por ter vindo. A porta fica aberta.</h1>
             <button type="button" class="saida" id="botao-recomecar">Voltar ao início</button>
         </main>
 
