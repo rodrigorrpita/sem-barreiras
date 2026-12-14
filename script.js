@@ -992,9 +992,14 @@ document.getElementById("botao-apagar-sim").addEventListener("click", () => {
     mostrarTela("tela-frases"); // um começo normal, sem mensagem
 });
 
-// A tela "Como encontrar um psicólogo" ainda não existe.
+// Cartão de apoio → Como encontrar um psicólogo. O Voltar devolve ao mesmo passo.
 document.getElementById("botao-psicologo").addEventListener("click", () => {
-    console.log("Abrir a tela Como encontrar um psicólogo (ainda não existe).");
+    mostrarTela("tela-psicologo");
+});
+
+document.getElementById("botao-voltar-psicologo").addEventListener("click", () => {
+    mostrarTela("tela-semana");
+    document.getElementById("botao-psicologo").focus();
 });
 
 document.getElementById("botao-quero-nomear").addEventListener("click", () => {
@@ -1077,6 +1082,12 @@ frases.forEach((frase) => {
 });
 
 montarGradeEmocoes(gradeEmocoes, (emocao) => irParaSemana(emocao));
+
+// Como encontrar um psicólogo: copia os caminhos e a linha de urgência da Tela de cuidado.
+document.getElementById("caminhos-psicologo").append(
+    document.querySelector("#tela-cuidado .caminhos-cuidado").cloneNode(true),
+    document.querySelector("#tela-cuidado .urgencia").cloneNode(true),
+);
 
 // Convite para nomear: a semana recomeça com a emoção escolhida, no mesmo ritmo.
 montarGradeEmocoes(gradeNomear, (emocao) => irParaSemana(emocao, { lenta: estado.lenta }));
