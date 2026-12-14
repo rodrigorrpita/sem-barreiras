@@ -34,6 +34,7 @@
     --cor-ansiedade: #DDE9F2;
     --cor-comparacao: #F2E3E8;
     --cor-excesso-de-tela: #DCEDEB;
+    --cor-vazio: #EDE4DA; /* tom terroso provisório, tirado da imagem da tela inicial */
 
     /* forma e ritmo */
     --raio: 1.25rem;
@@ -221,6 +222,7 @@ a {
 .etiqueta[data-emocao="ansiedade"]       { background: var(--cor-ansiedade); }
 .etiqueta[data-emocao="comparacao"]      { background: var(--cor-comparacao); }
 .etiqueta[data-emocao="excesso-de-tela"] { background: var(--cor-excesso-de-tela); }
+.etiqueta[data-emocao="vazio"]           { background: var(--cor-vazio); }
 
 /* opções de contexto — 2 colunas, 3 linhas, só texto */
 .contextos {
@@ -295,6 +297,7 @@ a {
 .nome-emocao[data-emocao="ansiedade"]       { background: var(--cor-ansiedade); }
 .nome-emocao[data-emocao="comparacao"]      { background: var(--cor-comparacao); }
 .nome-emocao[data-emocao="excesso-de-tela"] { background: var(--cor-excesso-de-tela); }
+.nome-emocao[data-emocao="vazio"]           { background: var(--cor-vazio); }
 
 /* espelho — a frase da própria pessoa, em itálico e cinza suave */
 .espelho {
@@ -382,6 +385,7 @@ a {
 .opcao-emocao[data-emocao="ansiedade"]       { background: var(--cor-ansiedade); }
 .opcao-emocao[data-emocao="comparacao"]      { background: var(--cor-comparacao); }
 .opcao-emocao[data-emocao="excesso-de-tela"] { background: var(--cor-excesso-de-tela); }
+.opcao-emocao[data-emocao="vazio"]           { background: var(--cor-vazio); }
 
 /* --- Tela 4: sua semana --- */
 
@@ -646,6 +650,7 @@ a.confirmar {
 #tela-revelacao .explicacao,
 #tela-revelacao .acolhimento,
 #tela-revelacao .confirmacao,
+#tela-revelacao .cartao-apoio,
 #tela-revelacao .convite-semana {
     animation: surgir 0.8s ease both 1.4s;
 }

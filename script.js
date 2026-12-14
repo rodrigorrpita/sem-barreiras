@@ -28,6 +28,7 @@ const NOMES_EMOCOES = {
     "ansiedade": "Ansiedade",
     "comparacao": "Comparação nas redes",
     "excesso-de-tela": "Excesso de tela",
+    "vazio": "Vazio",
 };
 
 // As 6 opções da Tela 2 para cada emoção, sempre na mesma ordem
@@ -65,7 +66,25 @@ const CONTEXTOS = {
         "Não consigo largar",
         "Longe das pessoas",
     ],
+    "vazio": [
+        "Perda ou ausência",
+        "Solidão",
+        "Rotina sem graça",
+        "Mudança de fase",
+        "Cansaço de muito tempo",
+        "Algo mudou em mim",
+    ],
 };
+
+// Contextos de perda: quem marca algum deles recebe a variação de perda
+// na Tela 3 e a versão lenta da semana na Tela 4.
+// ("Perdi o que dava sentido" é de Sem propósito, que ainda não está no app.)
+const CONTEXTOS_DE_PERDA = ["Perda ou ausência", "Mudança de fase", "Perdi o que dava sentido"];
+
+function marcouPerda(contextos) {
+    return Array.isArray(contextos) &&
+        contextos.some((contexto) => CONTEXTOS_DE_PERDA.includes(contexto));
+}
 
 // Textos da Tela 3 para cada emoção (documento da Tela 3, primeira versão).
 // Explicação + acolhimento + os ganchos dos 3 cartões da semana.
@@ -106,7 +125,21 @@ const TEXTOS_REVELACAO = {
             ciencia: "Por que é tão difícil largar o celular",
         },
     },
+    "vazio": {
+        explicacao: "É a sensação de que falta alguma coisa, mesmo sem saber dizer o quê.",
+        acolhimento: "Às vezes ele aparece depois de fases cheias demais, ou quando algo que dava sentido mudou de lugar. Sentir isso não quer dizer que há algo quebrado em você.",
+        ganchos: {
+            filosofia: "O que pensadores disseram sobre os períodos em que nada parece ter gosto",
+            espiritualidade: "O silêncio como lugar de encontro, e não de falta",
+            ciencia: "O que o cansaço prolongado faz com a sensação de prazer",
+        },
+    },
 };
+
+// Tela 3, variação de perda (documento da Tela 3).
+const ACOLHIMENTO_PERDA = "Perdas e mudanças grandes pedem tempo. Não existe jeito certo de atravessar isso.";
+const CONVITE_PADRAO = "Separamos uma semana para olhar isso com calma";
+const CONVITE_LENTO = "Uma semana sem pressa, um passo pequeno por dia.";
 
 /* --- Tela 4: conteúdo das semanas -------------------------- */
 
@@ -118,8 +151,6 @@ const CAMINHOS = {
 };
 const ORDEM_CAMINHOS = Object.keys(CAMINHOS);
 
-// Quem marca este contexto na Tela 2 recebe a versão lenta (4 passos).
-const CONTEXTO_LENTO = "Uma perda ou mudança de fase";
 
 // Versão lenta: ações de presença no lugar de tarefas, uma por reflexão.
 const ACOES_PRESENCA = [
@@ -490,8 +521,14 @@ function montarRevelacao(emocao) {
     botaoFazSentido.setAttribute("aria-pressed", "false");
     botaoNaoMuito.setAttribute("aria-pressed", "false");
 
+    // variação de perda: mesmo desenho, com três mudanças (documento da Tela 3)
+    const perda = marcouPerda(contextosEscolhidos.map(textoDa));
+
     document.getElementById("revelacao-explicacao").textContent = textos.explicacao;
-    document.getElementById("revelacao-acolhimento").textContent = textos.acolhimento;
+    document.getElementById("revelacao-acolhimento").textContent =
+        perda ? textos.acolhimento + " " + ACOLHIMENTO_PERDA : textos.acolhimento;
+    document.getElementById("apoio-revelacao").hidden = !perda; // apoio antes do convite
+    document.getElementById("titulo-semana").textContent = perda ? CONVITE_LENTO : CONVITE_PADRAO;
 
     document.getElementById("gancho-filosofia").textContent = textos.ganchos.filosofia;
     document.getElementById("gancho-espiritualidade").textContent = textos.ganchos.espiritualidade;
@@ -579,12 +616,11 @@ function carregarSemana() {
 // opcoes.lenta: mantém o ritmo de uma semana anterior.
 function irParaSemana(emocao, opcoes = {}) {
     const contexto = recuperarObjeto(CHAVE_CONTEXTO);
-    const marcouPerda = Boolean(contexto && Array.isArray(contexto.contextos) &&
-        contexto.contextos.includes(CONTEXTO_LENTO));
+    const lenta = Boolean(contexto && marcouPerda(contexto.contextos));
 
     estado = {
         semana: emocao || "acolhimento",
-        lenta: opcoes.lenta !== undefined ? opcoes.lenta : marcouPerda,
+        lenta: opcoes.lenta !== undefined ? opcoes.lenta : lenta,
         passo: 1,
         ultimaVisita: hoje(),
         respostas: [],
@@ -992,14 +1028,20 @@ document.getElementById("botao-apagar-sim").addEventListener("click", () => {
     mostrarTela("tela-frases"); // um começo normal, sem mensagem
 });
 
-// Cartão de apoio → Como encontrar um psicólogo. O Voltar devolve ao mesmo passo.
-document.getElementById("botao-psicologo").addEventListener("click", () => {
-    mostrarTela("tela-psicologo");
+// Cartões de apoio (Tela 3 e Tela 4) → Como encontrar um psicólogo.
+// O Voltar devolve à mesma tela, com o foco no botão que foi tocado.
+let botaoOrigemPsicologo = null;
+
+document.querySelectorAll(".abrir-psicologo").forEach((botao) => {
+    botao.addEventListener("click", () => {
+        botaoOrigemPsicologo = botao;
+        mostrarTela("tela-psicologo");
+    });
 });
 
 document.getElementById("botao-voltar-psicologo").addEventListener("click", () => {
-    mostrarTela("tela-semana");
-    document.getElementById("botao-psicologo").focus();
+    mostrarTela(botaoOrigemPsicologo.closest(".tela").id);
+    botaoOrigemPsicologo.focus();
 });
 
 document.getElementById("botao-quero-nomear").addEventListener("click", () => {
