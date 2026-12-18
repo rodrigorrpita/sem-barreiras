@@ -81,9 +81,21 @@ const CONTEXTOS = {
 // ("Perdi o que dava sentido" é de Sem propósito, que ainda não está no app.)
 const CONTEXTOS_DE_PERDA = ["Perda ou ausência", "Mudança de fase", "Perdi o que dava sentido"];
 
-function marcouPerda(contextos) {
+// Opções sensíveis (documento da Tela 2): não mudam a Tela 2, mas as telas
+// seguintes mostram o apoio profissional com mais destaque, com a mesma delicadeza.
+const CONTEXTOS_SENSIVEIS = ["Cansaço de muito tempo", "Perdi o que dava sentido", "Perda ou ausência", "Solidão"];
+
+function marcouAlgum(contextos, lista) {
     return Array.isArray(contextos) &&
-        contextos.some((contexto) => CONTEXTOS_DE_PERDA.includes(contexto));
+        contextos.some((contexto) => lista.includes(contexto));
+}
+
+function marcouPerda(contextos) {
+    return marcouAlgum(contextos, CONTEXTOS_DE_PERDA);
+}
+
+function marcouSensivel(contextos) {
+    return marcouAlgum(contextos, CONTEXTOS_SENSIVEIS);
 }
 
 // Textos da Tela 3 para cada emoção (documento da Tela 3, primeira versão).
@@ -302,7 +314,7 @@ let emocaoRevelada = null; // a emoção que está na tela agora
 let tentativa = 0;         // 0 = primeira emoção, 1 = segunda (no máximo duas)
 
 // Estado da Tela 4 (o que fica guardado no aparelho), ou null sem semana.
-// { semana, lenta, passo, ultimaVisita, respostas, primeiroCartao, convite }
+// { semana, lenta, apoio, passo, ultimaVisita, respostas, primeiroCartao, convite }
 let estado = null;
 let passoVisto = 1; // o passo aberto na tela: o de hoje ou um anterior
 
@@ -522,12 +534,14 @@ function montarRevelacao(emocao) {
     botaoNaoMuito.setAttribute("aria-pressed", "false");
 
     // variação de perda: mesmo desenho, com três mudanças (documento da Tela 3)
-    const perda = marcouPerda(contextosEscolhidos.map(textoDa));
+    const contextos = contextosEscolhidos.map(textoDa);
+    const perda = marcouPerda(contextos);
 
     document.getElementById("revelacao-explicacao").textContent = textos.explicacao;
     document.getElementById("revelacao-acolhimento").textContent =
         perda ? textos.acolhimento + " " + ACOLHIMENTO_PERDA : textos.acolhimento;
-    document.getElementById("apoio-revelacao").hidden = !perda; // apoio antes do convite
+    // apoio antes do convite: na perda e nas opções sensíveis
+    document.getElementById("apoio-revelacao").hidden = !(perda || marcouSensivel(contextos));
     document.getElementById("titulo-semana").textContent = perda ? CONVITE_LENTO : CONVITE_PADRAO;
 
     document.getElementById("gancho-filosofia").textContent = textos.ganchos.filosofia;
@@ -613,14 +627,16 @@ function carregarSemana() {
 // Começa uma semana nova.
 // emocao = null: semana Recomeços (acolhimento geral, sem nome de emoção).
 // opcoes.semConvite: quem disse "Prefiro não dizer agora" nunca recebe o convite para nomear.
-// opcoes.lenta: mantém o ritmo de uma semana anterior.
+// opcoes.lenta / opcoes.apoio: mantêm o ritmo e o apoio de uma semana anterior.
 function irParaSemana(emocao, opcoes = {}) {
     const contexto = recuperarObjeto(CHAVE_CONTEXTO);
-    const lenta = Boolean(contexto && marcouPerda(contexto.contextos));
+    const contextos = contexto ? contexto.contextos : [];
 
+    // Guardamos só o efeito (lenta, apoio em destaque), nunca o contexto marcado.
     estado = {
         semana: emocao || "acolhimento",
-        lenta: opcoes.lenta !== undefined ? opcoes.lenta : lenta,
+        lenta: opcoes.lenta !== undefined ? opcoes.lenta : marcouPerda(contextos),
+        apoio: opcoes.apoio !== undefined ? opcoes.apoio : marcouSensivel(contextos),
         passo: 1,
         ultimaVisita: hoje(),
         respostas: [],
@@ -771,9 +787,10 @@ function montarSemana() {
         ? "Volte quando sentir que é hora. Não tem prazo."
         : "Amanhã tem mais um passo. Volte quando quiser.";
 
-    // apoio: versão lenta sempre; nas outras, quando o dia pesa
+    // apoio: versão lenta e opções sensíveis sempre; nas outras, quando o dia pesa
     document.getElementById("cartao-apoio").hidden = !(
         estado.lenta ||
+        estado.apoio ||
         (ehHoje && doisNaoMuitoSeguidos()) ||
         (respondido && resposta === "mais-pesado")
     );
@@ -1132,7 +1149,8 @@ document.getElementById("caminhos-psicologo").append(
 );
 
 // Convite para nomear: a semana recomeça com a emoção escolhida, no mesmo ritmo.
-montarGradeEmocoes(gradeNomear, (emocao) => irParaSemana(emocao, { lenta: estado.lenta }));
+montarGradeEmocoes(gradeNomear, (emocao) =>
+    irParaSemana(emocao, { lenta: estado.lenta, apoio: Boolean(estado.apoio) }));
 
 atualizar();
 
