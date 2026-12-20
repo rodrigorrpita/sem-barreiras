@@ -236,6 +236,58 @@ const SEMANAS = {
             { titulo: "Autocompaixão", autor: "Kristin Neff", linha: "Para quando a voz mais dura é a sua." },
         ],
     },
+
+    // Semana de ansiedade: primeira versão, escrita a partir do molde de insegurança.
+    // Conferir nomes, datas e títulos das edições brasileiras antes de publicar.
+    "ansiedade": {
+        reflexoes: {
+            filosofia: {
+                titulo: "O que depende de você",
+                paragrafos: [
+                    "Epicteto nasceu escravizado, por volta do ano 50, e mais tarde ensinou filosofia na Grécia. Um aluno dele anotou suas lições em um livro curto, conhecido como Manual. A primeira frase separa o mundo em duas partes: algumas coisas dependem de nós, outras não.",
+                    "A ansiedade costuma misturar as duas listas e carregar tudo ao mesmo tempo. A pergunta estoica não faz a preocupação sumir. Ela pode ajudar a separar o que ainda está ao seu alcance do que só dá para esperar.",
+                ],
+                acao: "pegue uma preocupação de hoje e divida em duas partes: o que depende de você e o que não depende.",
+            },
+            espiritualidade: {
+                titulo: "Um minuto de fôlego",
+                paragrafos: [
+                    "Em muitas tradições, a respiração aparece perto do sagrado. Em hebraico, a palavra ruach pode querer dizer sopro e também espírito. No budismo, acompanhar o ar que entra e sai é uma das práticas mais antigas. Monges cristãos do Oriente repetiam uma oração curta no ritmo do fôlego.",
+                    "Nenhuma dessas práticas pede para esvaziar a cabeça. Elas oferecem um lugar para onde voltar quando a mente corre para a frente: o ar que está entrando agora.",
+                ],
+                acao: "durante um minuto, solte o ar um pouco mais devagar do que puxa. Só isso.",
+            },
+            ciencia: {
+                rotulo: "Mente e ciência",
+                titulo: "Um alarme sensível demais",
+                paragrafos: [
+                    "Em 2001, o psicólogo Roy Baumeister e colegas reuniram dezenas de estudos em um artigo de título direto: o ruim é mais forte que o bom. A mente costuma dar mais peso a uma ameaça do que a uma boa notícia. Para quem vivia cercado de perigos, exagerar no susto saía mais barato.",
+                    "Em 2020, pesquisadores da Universidade Estadual da Pensilvânia pediram a pessoas que se preocupavam muito que anotassem suas preocupações e, semanas depois, conferissem o que tinha acontecido. Cerca de 9 em cada 10 não se confirmaram.",
+                ],
+                acao: "anote uma preocupação de hoje e, à noite, veja o que de fato aconteceu com ela.",
+            },
+        },
+        pontes: [
+            {
+                texto: "Hoje não tem leitura nova. Só um convite para reparar no corpo, que costuma sentir a ansiedade antes da cabeça.",
+                acao: "repare onde a ansiedade aparece no seu corpo hoje: peito, estômago, ombros. Só note, sem tentar mudar.",
+            },
+            {
+                texto: "A ansiedade costuma falar no futuro: e se der errado, e se acontecer, e se não der tempo. O corpo só existe no agora.",
+                acao: "quando a mente correr para a frente, diga para si cinco coisas que você está vendo neste momento.",
+            },
+            {
+                texto: "Fazer uma coisa de cada vez também é um jeito de descansar.",
+                acao: "na próxima pausa, faça só uma coisa por alguns minutos: comer, caminhar ou ouvir uma música, sem o celular por perto.",
+            },
+        ],
+        fechamento: "Você passou alguns dias olhando para algo que costuma empurrar a gente para a frente. A ansiedade pode voltar, e costuma voltar, porque aparece onde algo importa. Agora você conhece alguns caminhos de volta para o presente quando ela chega.",
+        livros: [
+            { titulo: "Manual (Encheirídion)", autor: "Epicteto", linha: "Para quando a cabeça tenta dar conta do que não está nas suas mãos." },
+            { titulo: "Aonde quer que você vá, é você que está lá", autor: "Jon Kabat-Zinn", linha: "Para quando a mente vive um passo à frente do corpo." },
+            { titulo: "Cartas a Lucílio", autor: "Sêneca", linha: "Para quando você sofre antes da hora, pelo que ainda nem aconteceu." },
+        ],
+    },
 };
 
 // Semana Recomeços (acolhimento geral): temas do documento, textos ainda por escrever.
