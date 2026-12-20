@@ -288,9 +288,213 @@ const SEMANAS = {
             { titulo: "Cartas a Lucílio", autor: "Sêneca", linha: "Para quando você sofre antes da hora, pelo que ainda nem aconteceu." },
         ],
     },
+
+    // Semana de comparação nas redes: primeira versão. Conferir antes de publicar.
+    "comparacao": {
+        reflexoes: {
+            filosofia: {
+                titulo: "Viver longe da plateia",
+                paragrafos: [
+                    "Por volta de 300 antes de Cristo, Epicuro reuniu amigos em um jardim, em Atenas, para conversar sobre como viver bem. Um dos conselhos atribuídos a ele cabe em duas palavras: viva escondido.",
+                    "Não era um convite para sumir do mundo. Era um jeito de lembrar que a fama e a aprovação dos outros costumam pedir muito e devolver pouco, e que uma vida boa pode acontecer longe da vitrine.",
+                ],
+                acao: "faça hoje uma coisa de que você gosta sem fotografar nem contar para ninguém.",
+            },
+            espiritualidade: {
+                titulo: "Agradecer de porta fechada",
+                paragrafos: [
+                    "No Evangelho de Mateus, há um conselho sobre a oração: entrar no quarto e fechar a porta, em vez de rezar para ser visto. No judaísmo, existe o costume de dizer pequenas bênçãos ao longo do dia, por coisas simples como acordar ou ter o pão na mesa.",
+                    "A comparação costuma olhar para o que os outros mostram. A gratidão sem plateia olha para o que já está aqui, mesmo que ninguém mais veja.",
+                ],
+                acao: "antes de dormir, lembre de uma coisa boa do dia que você não postou nem contou para ninguém.",
+            },
+            ciencia: {
+                rotulo: "Mente e ciência",
+                titulo: "Quem escolhe o que aparece",
+                paragrafos: [
+                    "Em 2016, o Instagram deixou de mostrar as publicações em ordem de chegada. Desde então, como em quase toda rede, um algoritmo escolhe o que aparece primeiro, tentando prever o que vai prender sua atenção. Costuma ganhar o que é mais bonito, mais raro ou mais impressionante.",
+                    "Em 2015, um estudo com usuários do Facebook observou que passar tempo só rolando a tela, sem interagir, estava ligado a uma piora do humor. O feed não é a vida dos outros. É uma seleção feita sobre outra seleção.",
+                ],
+                acao: "ao abrir uma rede hoje, pergunte para si, diante de uma foto: o que ficou de fora desse recorte?",
+            },
+        },
+        pontes: [
+            {
+                texto: "Hoje não tem leitura nova. Só um reparo no momento em que a comparação chega.",
+                acao: "repare em que hora do dia e em qual aplicativo a comparação costuma aparecer. Só note.",
+            },
+            {
+                texto: "Na tela, você costuma comparar a sua vida inteira com os melhores minutos da vida de alguém.",
+                acao: "silencie por uma semana uma conta que quase sempre te deixa pior.",
+            },
+            {
+                texto: "A sua vida também tem coisas que nunca vão parar em uma foto, e elas contam.",
+                acao: "mande uma mensagem para alguém de quem você gosta, sem motivo, só para saber como a pessoa está.",
+            },
+        ],
+        fechamento: "Você passou alguns dias olhando para algo que acontece em silêncio, entre uma rolagem e outra. A comparação pode voltar, e costuma voltar, porque as redes são feitas para isso. Agora você a reconhece quando ela chega, e sabe que o recorte não é a vida inteira.",
+        livros: [
+            { titulo: "Carta sobre a felicidade (a Meneceu)", autor: "Epicuro", linha: "Para quando a vida boa parece estar sempre na tela dos outros." },
+            { titulo: "Dez argumentos para você deletar agora suas redes sociais", autor: "Jaron Lanier", linha: "Para quando você quer entender como as redes ganham com o seu tempo." },
+        ],
+    },
+
+    // Semana de excesso de tela: primeira versão. Conferir antes de publicar.
+    "excesso-de-tela": {
+        reflexoes: {
+            filosofia: {
+                titulo: "O que é só seu",
+                paragrafos: [
+                    "Há quase dois mil anos, Sêneca escreveu a um amigo que tudo o mais pertence aos outros, e só o tempo é nosso. Em outro texto, ele se espantava com quem guardava o dinheiro com cuidado e entregava as horas a qualquer um que pedisse.",
+                    "Ele não conheceu o celular, mas descreveu bem a sensação de chegar ao fim do dia sem saber para onde ele foi. Atenção e tempo costumam andar juntos: para onde vai uma, vai o outro.",
+                ],
+                acao: "antes de abrir um aplicativo hoje, pergunte para si: é isso que eu quero fazer com os próximos minutos?",
+            },
+            espiritualidade: {
+                titulo: "Um palácio no tempo",
+                paragrafos: [
+                    "No judaísmo, o Shabat separa um dia da semana para parar. O rabino Abraham Heschel o chamou de palácio no tempo: um lugar que não se constrói com pedras, mas com horas protegidas. Muitas tradições têm algo parecido, do domingo cristão aos retiros de silêncio.",
+                    "Descansar, nessas tradições, não é um prêmio por ter feito tudo. É uma prática por si mesma, e costuma começar com pouco.",
+                ],
+                acao: "escolha um momento de hoje, como uma refeição, e passe por ele com o celular em outro cômodo.",
+            },
+            ciencia: {
+                rotulo: "Mente e ciência",
+                titulo: "Uma recompensa que nunca se sabe",
+                paragrafos: [
+                    "Nos anos 1950, o psicólogo B. F. Skinner observou que recompensas imprevisíveis fazem um comportamento se repetir mais do que recompensas certas. Puxar a tela para atualizar funciona parecido: às vezes vem algo interessante, às vezes não, e é a dúvida que faz a mão voltar.",
+                    "O designer Aza Raskin, que criou a rolagem infinita por volta de 2006, contou anos depois que se arrependia de ter tornado tão fácil não parar. Largar o celular é difícil porque ele foi desenhado para isso, e não por falta de força de vontade.",
+                ],
+                acao: "tire da primeira tela do celular o aplicativo que você mais abre sem perceber.",
+            },
+        },
+        pontes: [
+            {
+                texto: "Hoje não tem leitura nova. Só um reparo em um gesto que costuma acontecer no automático.",
+                acao: "repare nas vezes em que você pega o celular sem ter decidido pegar. Não precisa contar, só notar.",
+            },
+            {
+                texto: "O tédio costuma ser a porta de entrada do celular. Às vezes, ele também é a porta de entrada de uma ideia.",
+                acao: "na próxima espera, como uma fila ou um ônibus, fique um minuto sem tela, só olhando em volta.",
+            },
+            {
+                texto: "Estar perto das pessoas também é um jeito de descansar da tela.",
+                acao: "converse com alguém hoje com o celular guardado, nem que seja por cinco minutos.",
+            },
+        ],
+        fechamento: "Você passou alguns dias olhando para um hábito que quase ninguém escolheu de propósito. A vontade de pegar o celular pode voltar, e costuma voltar, porque ele foi feito para chamar. Agora você percebe quando ela chega, e perceber já abre um espaço de escolha.",
+        livros: [
+            { titulo: "Sobre a brevidade da vida", autor: "Sêneca", linha: "Para quando o dia acaba e você não sabe para onde ele foi." },
+            { titulo: "Minimalismo digital", autor: "Cal Newport", linha: "Para quando você quer usar o celular sem ser usado por ele." },
+            { titulo: "O Schabat", autor: "Abraham Joshua Heschel", linha: "Para quando descansar parece perda de tempo." },
+        ],
+    },
+
+    // Semana de vazio: primeira versão. Costuma cair na versão lenta (contextos de perda),
+    // por isso os dois primeiros livros não têm tom de superação. Conferir antes de publicar.
+    "vazio": {
+        reflexoes: {
+            filosofia: {
+                titulo: "Uma torre e um caderno",
+                paragrafos: [
+                    "Em 1571, Michel de Montaigne se recolheu em uma torre de sua casa, no interior da França. Esperava encontrar paz. Encontrou uma mente que, nas palavras dele, parecia um cavalo solto. Começou a anotar o que aparecia, e daí nasceram os Ensaios.",
+                    "Montaigne não esperou o vazio passar para começar. Ele o observou com curiosidade, sem pressa de dar um nome final. Os períodos em que nada tem gosto costumam pedir isso: atenção, mais do que solução.",
+                ],
+                acao: "escreva em uma linha como o dia de hoje está, sem precisar explicar o porquê.",
+            },
+            espiritualidade: {
+                titulo: "Um silêncio que acolhe",
+                paragrafos: [
+                    "Desde o século 17, os quakers se reúnem em silêncio. Ninguém conduz: as pessoas ficam juntas, sem pressa, e só falam se algo pedir para ser dito. Muito antes, um monge do deserto, Abba Moisés, aconselhava: vá, sente-se na sua cela, e a cela vai te ensinar.",
+                    "Nessas tradições, o silêncio não é ausência. É um lugar onde se pode estar, mesmo quando falta alguma coisa. O vazio, às vezes, também pode ser olhado assim.",
+                ],
+                acao: "fique dois minutos em silêncio, sem tela e sem música, só percebendo o que aparece.",
+            },
+            ciencia: {
+                rotulo: "Mente e ciência",
+                titulo: "Quando a bateria não carrega",
+                paragrafos: [
+                    "Em 1974, o psicólogo Herbert Freudenberger observou voluntários de uma clínica gratuita em Nova York que, depois de meses se doando, pareciam apagados. Chamou isso de burnout, esgotamento. As coisas de que eles gostavam continuavam ali, mas tinham perdido a cor.",
+                    "Pesquisas sobre estresse prolongado indicam que ele pode diminuir a resposta do cérebro ao que é agradável: o que antes animava passa a mover menos. Não é falta de caráter. Muitas vezes, é um corpo que ficou tempo demais sem pausa.",
+                ],
+                acao: "faça uma coisa pequena e agradável hoje sem esperar que ela te anime. Só repare no que sente.",
+            },
+        },
+        pontes: [
+            {
+                texto: "Hoje não tem leitura nova. Só um convite para reparar nos momentos em que o vazio dá uma trégua.",
+                acao: "repare em um momento do dia em que o vazio pesou um pouco menos, mesmo que por pouco tempo.",
+            },
+            {
+                texto: "Às vezes o vazio é o espaço que ficou depois de uma mudança, e que ainda não tem nome.",
+                acao: "lembre de uma coisa que já te deu sentido e pense se um pedaço pequeno dela cabe na sua semana.",
+            },
+            {
+                texto: "Ninguém precisa atravessar um período sem gosto sozinho.",
+                acao: "mande uma mensagem para alguém de confiança, mesmo que seja só um oi.",
+            },
+        ],
+        fechamento: "Você passou alguns dias olhando para algo difícil de olhar, porque nem sempre tem forma. O vazio pode voltar, e às vezes volta. Agora você sabe que dá para estar com ele com calma, e que pedir companhia também faz parte.",
+        livros: [
+            { titulo: "Cartas a um jovem poeta", autor: "Rainer Maria Rilke", linha: "Para quando é preciso ter paciência com o que ainda não tem resposta." },
+            { titulo: "Ensaios", autor: "Michel de Montaigne", linha: "Para quando você quer companhia para pensar, sem pressa." },
+            { titulo: "Em busca de sentido", autor: "Viktor Frankl", linha: "Para quando você procura um porquê, sem pressa de encontrar." },
+        ],
+    },
+
+    // Semana Recomeços (acolhimento geral): nenhum nome de emoção em lugar algum.
+    // Micro-ações de notar, não de mudar. Livros gerais e leves. Conferir antes de publicar.
+    "acolhimento": {
+        reflexoes: {
+            filosofia: {
+                titulo: "Colher o dia",
+                paragrafos: [
+                    "O poeta romano Horácio escreveu, há mais de dois mil anos, a expressão carpe diem. Costuma ser traduzida como aproveite o dia, quase como uma ordem para viver tudo intensamente. Mas o verbo fala de colher, como quem colhe uma fruta: com cuidado, uma de cada vez.",
+                    "Lida assim, a frase fica mais leve. Não pede para dar conta da vida inteira, só para estar no dia que está aqui. Às vezes, isso já é bastante.",
+                ],
+                acao: "repare em uma coisa simples que deu certo hoje, por menor que seja.",
+            },
+            espiritualidade: {
+                titulo: "Lavar a louça",
+                paragrafos: [
+                    "O monge vietnamita Thich Nhat Hanh escreveu que existem dois jeitos de lavar a louça: para deixá-la limpa ou para lavar a louça. No segundo, a pessoa está inteira no que faz: na água morna, no barulho, no prato na mão.",
+                    "Muitas tradições chamam isso de presença. Não é preciso ir a lugar nenhum para praticá-la. Ela costuma caber nas tarefas mais comuns do dia.",
+                ],
+                acao: "na próxima tarefa simples do dia, como lavar um copo, repare na água, no som e na temperatura.",
+            },
+            ciencia: {
+                rotulo: "Mente e ciência",
+                titulo: "Falar consigo como com um amigo",
+                paragrafos: [
+                    "Em 2003, a psicóloga Kristin Neff começou a estudar o que chamou de autocompaixão: tratar a si mesmo, nos momentos difíceis, com a gentileza que se ofereceria a um amigo. Ela descreve três partes: ser gentil consigo, lembrar que sofrer faz parte da vida de todo mundo e notar o que se sente, sem exagerar nem esconder.",
+                    "Pesquisas desde então costumam associar a autocompaixão a menos autocrítica e a mais disposição para tentar de novo. Não é ser mole consigo. É não se tratar como inimigo.",
+                ],
+                acao: "repare em como você fala consigo quando algo dá errado. Só note o tom, sem tentar mudar.",
+            },
+        },
+        pontes: [
+            {
+                texto: "Hoje não tem leitura nova. Só um momento para notar como você está, sem precisar dar nome.",
+                acao: "repare como seu corpo está agora: onde está mais pesado, onde está mais leve.",
+            },
+            {
+                texto: "Recomeçar não precisa ser grande. Às vezes é só o próximo passo pequeno.",
+                acao: "repare em um som, um cheiro ou uma luz bonita que apareça no seu dia.",
+            },
+            {
+                texto: "Ninguém atravessa tudo sozinho, e não precisa.",
+                acao: "repare em alguém que te fez bem esta semana, mesmo que de um jeito pequeno.",
+            },
+        ],
+        fechamento: "Você passou alguns dias dando um pouco de atenção a si, sem precisar explicar o que sente. Os dias difíceis podem voltar, e às vezes voltam. A porta continua aberta, e recomeçar pode ser tão pequeno quanto o próximo passo.",
+        livros: [
+            { titulo: "Paz a cada passo", autor: "Thich Nhat Hanh", linha: "Para quando você quer voltar ao presente aos poucos, em textos curtos." },
+            { titulo: "O Pequeno Príncipe", autor: "Antoine de Saint-Exupéry", linha: "Para quando você quer uma leitura curta e gentil sobre o que importa." },
+        ],
+    },
 };
 
-// Semana Recomeços (acolhimento geral): temas do documento, textos ainda por escrever.
+// Semana Recomeços (acolhimento geral): ganchos dos cartões do passo 1.
 const GANCHOS_RECOMECOS = {
     filosofia: "Um dia de cada vez",
     espiritualidade: "Presença",
@@ -300,7 +504,8 @@ const GANCHOS_RECOMECOS = {
 const RASCUNHO = "(Rascunho: o texto deste passo ainda vai ser escrito.)";
 const RASCUNHO_ACAO = "(rascunho: micro-ação a escrever.)";
 
-// Semana ainda não escrita: mesma estrutura, com textos marcados como rascunho.
+// Semana ainda não escrita (ex.: uma emoção nova): mesma estrutura, com textos
+// marcados como rascunho. Hoje todas as semanas têm texto; isto fica como rede de segurança.
 function semanaRascunho(ganchos) {
     const reflexoes = {};
     ORDEM_CAMINHOS.forEach((caminho) => {
