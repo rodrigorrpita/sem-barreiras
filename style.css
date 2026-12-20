@@ -136,10 +136,26 @@ a {
 
 /* 4. COMPONENTES -------------------------------------------- */
 
+/* marca: maiúsculas espaçadas, no tom dos títulos, com um traço sálvia.
+   Sem coral: o coral fica só para o botão principal de cada tela.
+   O texto no HTML continua "sem barreiras"; quem deixa em maiúsculas é o CSS. */
 .marca {
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--texto-suave);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-indent: 0.22em; /* compensa o espaço após a última letra: fica bem centralizado */
+    text-transform: uppercase;
+    color: var(--texto);
+}
+
+.marca::after {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 3px;
+    margin: 0.5rem auto 0;
+    background: var(--salvia-borda);
+    border-radius: var(--raio-pilula);
 }
 
 .subtitulo {
