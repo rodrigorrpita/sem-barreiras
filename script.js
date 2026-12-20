@@ -961,15 +961,18 @@ function apagarTudo() {
     gradeNomear.hidden = true;
 }
 
-// Só para testar no navegador: no Console (F12), digite semBarreirasNovoDia()
-// e a página recarrega como se fosse o dia seguinte.
-window.semBarreirasNovoDia = function () {
-    if (estado) {
-        estado.ultimaVisita = "2000-01-01";
-        guardarSemana();
-        location.reload();
-    }
-};
+// Só para testar no seu computador (arquivo aberto com dois cliques, endereço file://):
+// no Console (F12), digite semBarreirasNovoDia() e a página recarrega como se fosse
+// o dia seguinte. No site publicado, o atalho não existe.
+if (location.protocol === "file:") {
+    window.semBarreirasNovoDia = function () {
+        if (estado) {
+            estado.ultimaVisita = "2000-01-01";
+            guardarSemana();
+            location.reload();
+        }
+    };
+}
 
 
 /* --- 3. Navegação entre telas ------------------------------ */
